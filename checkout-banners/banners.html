@@ -132,6 +132,24 @@ body{background:#6b6b6b;padding:30px;display:flex;flex-direction:column;gap:30px
 #bump-paz-600x600 .k{background:rgba(159,224,207,.18);color:var(--peace-2);border:1.5px solid rgba(159,224,207,.5)}
 #bump-paz-600x600 .q{color:#dcfff6}
 
+/* ---------- CELULAR: feitos para ~360px de largura na tela (escala ~0,46). Texto mínimo 30px. ---------- */
+#m-topo-780x460{width:780px;height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 40px}
+#m-topo-780x460 .eyebrow{font-size:27px;letter-spacing:.14em;margin-bottom:14px}
+#m-topo-780x460 h1{font-size:64px;line-height:1.05;color:#fff;font-weight:900}
+#m-topo-780x460 p{font-size:34px;color:#e8dcc0;margin:16px 0 22px;font-weight:600}
+#m-topo-780x460 p b{color:var(--gold-2)}
+#m-topo-780x460 .chips span{font-size:31px;padding:10px 22px;border-width:3px}
+#m-garantia-780x400{width:780px;height:400px;background:var(--parch);display:flex;align-items:center;gap:34px;padding:0 44px}
+#m-garantia-780x400 .seal{width:230px;height:230px;box-shadow:0 0 0 8px var(--parch),0 0 0 12px var(--gold)}
+#m-garantia-780x400 .seal b{font-size:104px}
+#m-garantia-780x400 .seal span{font-size:21px;display:block}
+#m-garantia-780x400 h2{font-size:52px;line-height:1.05;color:var(--ink);font-weight:900;margin-bottom:14px}
+#m-garantia-780x400 p{font-size:32px;line-height:1.3;color:#3d3426;font-weight:600}
+#capa-produto-600x600{width:600px;height:600px;display:grid;place-items:center}
+#capa-produto-600x600 .book{width:330px;height:450px;font-size:22px}
+#capa-produto-600x600 .book b{font-size:36px}
+#capa-produto-600x600 .book span{font-size:14px}
+
 /* ---------- 9) DEPOIMENTO 600x600 (molde, não exportar) ---------- */
 #depoimento-600x600{width:600px;height:600px;background:var(--parch);padding:36px;display:flex;flex-direction:column;gap:18px}
 #depoimento-600x600 .print{flex:1;border:4px dashed var(--gold-deep);border-radius:18px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:24px;padding:20px}
@@ -226,6 +244,28 @@ body{background:#6b6b6b;padding:30px;display:flex;flex-direction:column;gap:30px
   <div class="k">Paso 3 · La Paz</div>
   <div class="book b-peace"><div class="ic">🕊️</div><b>La Paz de Dios</b><span>Complemento de Los Secretos de Salomón</span></div>
   <div class="q it">"La paz de Dios, que sobrepasa<br>todo entendimiento…" · Fil. 4:7</div>
+</div>
+
+<!-- CELULAR: topo compacto (única imagem acima do formulário) -->
+<div class="banner dark rays" id="m-topo-780x460">
+  <div class="eyebrow">Último paso · tu plan está listo</div>
+  <h1 class="cz">Tu fe ya hizo su parte. <span class="gold-text">Ahora falta el plan.</span></h1>
+  <p>Los 7 Pilares de Salomón en <b>21 días</b></p>
+  <div class="chips"><span>⚡ Acceso en 1 min</span><span>🛡️ Garantía 7 días</span></div>
+</div>
+
+<!-- CELULAR: garantia legível -->
+<div class="banner" id="m-garantia-780x400">
+  <div class="seal"><div><b>7</b><span>DÍAS DE<br>GARANTÍA</span></div></div>
+  <div>
+    <h2 class="cz">Si no te sirve, no pagas.</h2>
+    <p>Un correo y te devolvemos el 100%. Lo garantiza Hotmart.</p>
+  </div>
+</div>
+
+<!-- CAPA DO PRODUTO (imagem do produto na Hotmart) -->
+<div class="banner dark rays" id="capa-produto-600x600">
+  <div class="book b-main"><div class="ic">👑</div><b>Los Secretos de Salomón</b><span>Los 7 Pilares de la Riqueza</span></div>
 </div>
 
 <!-- 9) MOLDE DE DEPOIMENTO (não exportado) -->
