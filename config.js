@@ -19,6 +19,15 @@ window.SALOMON = {
 
   ANCHOR: 67,                             // soma dos valores da pilha de oferta
 
+  // ----- Só para ventas-b.html (variação com 2 planos + popup "Oferta Relámpago") -----
+  // BASICO = só a guia principal, sem plano de 21 dias e sem bônus.
+  //   Crie na Hotmart uma oferta com ESTE preço e cole o código do off= aqui.
+  //   Com offer vazio, o plano básico fica ESCONDIDO (senão o checkout cobraria o preço cheio).
+  BASICO: { price: 4.97, offer: '' },
+  // CUPON = cupom de desconto da Hotmart (Ferramentas > Cupons) aplicado ao plano completo no popup.
+  //   "pct" TEM que ser igual ao % do cupom na Hotmart. Com code vazio, o popup fica desligado.
+  CUPON: { code: '', pct: 20 },
+
   // Para onde o botão do resultado do quiz leva:
   //   'checkout' = direto para a Hotmart   'ventas' = página de vendas
   //   'ab'       = metade para cada (a versão vai no src da Hotmart: "|chk" ou "|vta")
@@ -50,8 +59,10 @@ window.SALOMON = {
 
   // monta o link da Hotmart repassando oferta, e-mail e origem do anúncio
   S.checkoutUrl = function(opts){
-    var qs = opts.qs, url = new URL(S.CHECKOUT), t = S.tier(opts.unlocked);
+    var qs = opts.qs, url = new URL(S.CHECKOUT);
+    var t = opts.plan === 'basico' ? S.BASICO : S.tier(opts.unlocked);
     if (t.offer) url.searchParams.set('off', t.offer);
+    if (opts.coupon) url.searchParams.set('offDiscount', opts.coupon);   // cupom Hotmart
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
       if (qs.get(k)) url.searchParams.set(k, qs.get(k));
     });
