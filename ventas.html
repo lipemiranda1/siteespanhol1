@@ -127,6 +127,12 @@ section{padding:64px 0}
 .price .from s{color:var(--red)}
 .price .now{font-size:3.2rem;font-weight:800;color:var(--green);line-height:1;margin:6px 0}
 .price .note{font-size:.85rem;color:var(--muted)}
+.price .local{display:inline-block;background:#eaf7ee;border:2px solid var(--green);border-radius:14px;padding:10px 16px;margin:4px 0 8px;font-size:1.05rem;line-height:1.35}
+.price .local b{color:var(--green);font-size:1.35rem;white-space:nowrap}
+.price .perday{color:var(--ink);font-size:.95rem;margin-bottom:8px}
+.price .perday b{white-space:nowrap}
+.price .from .loc-anchor{white-space:nowrap}
+.paytips{list-style:none;margin:14px 0 0;padding:12px 14px;background:#fff8e6;border-radius:12px;font-size:.86rem;color:var(--muted);display:grid;gap:6px;text-align:left}
 
 /* Testimonials */
 .testi{display:grid;gap:14px;margin-top:20px}
@@ -166,9 +172,11 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 .sticky.show{transform:none}
 .sticky .p{color:#fff;font-weight:800;line-height:1.1;font-size:1.05rem}
 .sticky .p s{color:#a99a78;font-weight:400;font-size:.8rem;display:block}
+.sticky .p small{color:#8fe0a9;font-weight:600;font-size:.74rem;display:block;white-space:nowrap}
 .sticky a{flex:1;text-align:center;background:#2fb35d;color:#fff;font-weight:800;text-decoration:none;padding:14px;border-radius:10px}
 @media(min-width:900px){.sticky{display:none}}
 @media (prefers-reduced-motion:reduce){.cta{animation:none}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -235,7 +243,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
       <div class="pillar"><div class="n">VI</div><h3>El Pilar de la Multiplicación</h3><p>La parábola de los talentos aplicada: cómo hacer crecer lo poco que tienes.</p></div>
       <div class="pillar" style="grid-column:1/-1"><div class="n">VII</div><h3>El Pilar del Legado</h3><p>Cómo construir estabilidad para tu familia y dejar herencia a los hijos de tus hijos (Proverbios 13:22).</p></div>
     </div>
-    <a class="cta" href="#oferta">QUIERO LOS 7 PILARES AHORA<small>Acceso inmediato · <span class="js-price">US$ 9,90</span></small></a>
+    <a class="cta" href="#oferta">QUIERO LOS 7 PILARES AHORA<small>Acceso inmediato · <span class="js-price">US$ 9,90</span><span class="js-loc" hidden> (≈ <span class="js-loc-price"></span>)</span></small></a>
   </div>
 </section>
 
@@ -287,12 +295,18 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 
       <div class="price">
         <div class="unlock" id="unlockBadge" hidden>🔓 PRECIO DESBLOQUEADO EN TU DIAGNÓSTICO</div>
-        <div class="from">Valor total: <s class="js-anchor">US$ 67</s></div>
+        <div class="from">Valor total: <s class="js-anchor">US$ 67</s><span class="js-loc loc-anchor" hidden> (≈ <s class="js-loc-anchor"></s>)</span></div>
         <div class="from" id="regularLine" hidden>Precio regular: <s class="js-regular">US$ 14,90</s></div>
         <div class="now js-price">US$ 9,90</div>
-        <div class="note">Pago único · Se convierte automáticamente a tu moneda local<br>Tarjeta, PayPal y medios de pago locales de tu país</div>
+        <div class="local js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span> eso es solo<br><b>≈ <span class="js-loc-price"></span></b></div>
+        <div class="perday js-loc" hidden>Menos de <b>≈ <span class="js-loc-day"></span></b> por cada día del Plan de 21 Días</div>
+        <div class="note">Pago único · Tarjeta, PayPal y medios de pago locales de tu país</div>
       </div>
       <a class="cta js-checkout" href="#">SÍ, QUIERO MI ACCESO AHORA<small>Acceso inmediato por correo electrónico</small></a>
+      <ul class="paytips">
+        <li>🧾 El precio puede incluir impuestos de tu país. Verás el total exacto en tu moneda antes de pagar.</li>
+        <li>📲 Si tu banco pide confirmar la compra, apruébala en la app del banco y vuelve a esta página para terminar.</li>
+      </ul>
       <div class="trust"><span>🔒 Pago seguro por Hotmart</span><span>🛡️ 7 días de garantía</span></div>
     </div>
   </div>
@@ -324,7 +338,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Cómo recibo el material?</summary><p>Apenas se apruebe tu pago, recibes un correo de Hotmart con tu acceso. Puedes leerlo en el celular, la tableta o la computadora.</p></details>
     <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. El pago se muestra en tu moneda local y acepta tarjeta, PayPal y, según el país, medios de pago en efectivo o transferencia.</p></details>
-    <details><summary>¿Es un pago único o una suscripción?</summary><p>Es un pago único de <span class="js-price">US$ 9,90</span> (convertido a tu moneda). No hay cobros mensuales.</p></details>
+    <details><summary>¿Es un pago único o una suscripción?</summary><p>Es un pago único de <span class="js-price">US$ 9,90</span> (convertido a tu moneda<span class="js-loc" hidden>: unos <span class="js-loc-price"></span> en <span class="js-loc-country"></span></span>). No hay cobros mensuales.</p></details>
     <details><summary>¿Necesito saber de finanzas?</summary><p>No. Está escrito en un lenguaje sencillo, para cualquier persona, sin importar cuánto gane hoy.</p></details>
     <details><summary>¿Es de alguna denominación específica?</summary><p>No. Se basa directamente en las Escrituras y sirve para cristianos de cualquier iglesia.</p></details>
     <details><summary>¿Y si no me gusta?</summary><p>Tienes 7 días de garantía incondicional. Pides el reembolso y te devolvemos el 100%.</p></details>
@@ -336,7 +350,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
   <div class="wrap">
     <h2>Salomón pidió sabiduría. Hoy tú puedes tenerla en tus manos.</h2>
     <p class="lead" style="color:#d9cba8">Dentro de 21 días puedes seguir igual que hoy… o puedes tener un plan, una reserva y paz en tus finanzas.</p>
-    <a class="cta js-checkout" href="#">QUIERO EMPEZAR HOY POR <span class="js-price">US$ 9,90</span><small>Acceso inmediato · Garantía de 7 días</small></a>
+    <a class="cta js-checkout" href="#">QUIERO EMPEZAR HOY POR <span class="js-price">US$ 9,90</span><small><span class="js-loc" hidden>≈ <span class="js-loc-price"></span> · </span>Acceso inmediato · Garantía de 7 días</small></a>
   </div>
 </section>
 
@@ -347,7 +361,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p"><s class="js-anchor">US$ 67</s><span class="js-price">US$ 9,90</span></div>
+  <div class="p"><s class="js-anchor">US$ 67</s><span class="js-price">US$ 9,90</span><small class="js-loc" hidden>≈ <span class="js-loc-price"></span></small></div>
   <a class="js-checkout" href="#">QUIERO MI ACCESO</a>
 </div>
 
@@ -362,6 +376,11 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
   document.querySelectorAll('.js-anchor').forEach(function(el){ el.textContent = 'US$ ' + S.ANCHOR; });
   document.querySelectorAll('.js-regular').forEach(function(el){ el.textContent = S.fmt(S.REGULAR.price); });
   if (S.unlocked) { document.getElementById('unlockBadge').hidden = false; document.getElementById('regularLine').hidden = false; }
+
+  // preço na moeda do visitante (aproximado; ver config.js)
+  var usd = { '.js-loc-price': S.current.price, '.js-loc-anchor': S.ANCHOR, '.js-loc-day': S.current.price / 21 };
+  Object.keys(usd).forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ el.setAttribute('data-usd', usd[sel]); }); });
+  S.localizar();
 
   var href = S.checkoutUrl({ qs: qs, unlocked: S.unlocked, email: qs.get('email'), variant: qs.get('v') });
   document.querySelectorAll('.js-checkout').forEach(function(a){ a.href = href; });

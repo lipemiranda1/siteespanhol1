@@ -72,6 +72,90 @@ window.SALOMON = {
     return url.toString();
   };
 
+  /* ---------- preço aproximado na moeda do visitante ----------
+     O país vem do fuso horário do aparelho (reserva: idioma do navegador, ex. es-MX).
+     Teste qualquer país com ?pais=MX, ?pais=CO etc.
+     A cotação é a do dia (open.er-api.com), guardada por 12h no aparelho.
+     Se a cotação não carregar, ou o país não estiver na lista (EUA, Equador, Panamá,
+     El Salvador, Porto Rico, Venezuela...), a página mostra só o preço em dólar. */
+  var PAISES = {
+    MX:['México','MXN'], CO:['Colombia','COP'], PE:['Perú','PEN'], CL:['Chile','CLP'],
+    AR:['Argentina','ARS'], BO:['Bolivia','BOB'], PY:['Paraguay','PYG'], UY:['Uruguay','UYU'],
+    GT:['Guatemala','GTQ'], HN:['Honduras','HNL'], NI:['Nicaragua','NIO'], CR:['Costa Rica','CRC'],
+    DO:['República Dominicana','DOP'], ES:['España','EUR']
+  };
+  var FUSOS = {
+    'America/Mexico_City':'MX','America/Cancun':'MX','America/Merida':'MX','America/Monterrey':'MX',
+    'America/Matamoros':'MX','America/Chihuahua':'MX','America/Ciudad_Juarez':'MX','America/Ojinaga':'MX',
+    'America/Mazatlan':'MX','America/Bahia_Banderas':'MX','America/Hermosillo':'MX','America/Tijuana':'MX',
+    'America/Bogota':'CO','America/Lima':'PE','America/Santiago':'CL','America/Punta_Arenas':'CL',
+    'Pacific/Easter':'CL','America/Buenos_Aires':'AR','America/La_Paz':'BO','America/Asuncion':'PY',
+    'America/Montevideo':'UY','America/Guatemala':'GT','America/Tegucigalpa':'HN','America/Managua':'NI',
+    'America/Costa_Rica':'CR','America/Santo_Domingo':'DO','Europe/Madrid':'ES','Atlantic/Canary':'ES',
+    'Africa/Ceuta':'ES','America/Guayaquil':'EC','America/El_Salvador':'SV','America/Panama':'PA',
+    'America/Caracas':'VE','America/Puerto_Rico':'PR'
+  };
+  var SEM_DECIMAIS = { CLP:1, COP:1, PYG:1, ARS:1, CRC:1 };
+  var FX_KEY = 'salomon_fx';
+
+  S.pais = function(){
+    var forced = (new URLSearchParams(location.search).get('pais') || '').toUpperCase();
+    if (forced) return forced;
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+    if (FUSOS[tz]) return FUSOS[tz];
+    if (tz.indexOf('America/Argentina/') === 0) return 'AR';
+    // outro fuso das Américas (EUA, Canadá, Brasil...): não arrisca pelo idioma
+    if (tz.indexOf('America/') === 0 || tz.indexOf('US/') === 0) return 'OUTRO';
+    var langs = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var m = /^es-([a-z]{2})$/i.exec(langs[i] || '');
+      if (m && PAISES[m[1].toUpperCase()]) return m[1].toUpperCase();
+    }
+    return '';
+  };
+
+  S.dinero = function(v, cc, cur){
+    var d = (SEM_DECIMAIS[cur] || v >= 1000) ? 0 : 2, s;
+    try {
+      s = new Intl.NumberFormat('es-' + cc, { style:'currency', currency:cur, currencyDisplay:'narrowSymbol',
+        minimumFractionDigits:d, maximumFractionDigits:d }).format(v);
+    } catch(e) { s = cur + ' ' + v.toFixed(d); }
+    return s.indexOf('$') >= 0 ? s + ' ' + cur : s;   // "$198,52 MXN" para não confundir com dólar
+  };
+
+  function cotacao(cur, cb){
+    try {
+      var c = JSON.parse(localStorage.getItem(FX_KEY) || 'null');
+      if (c && c.r && c.r[cur] && Date.now() - c.t < 12 * 3600e3) return cb(c.r[cur]);
+    } catch(e){}
+    if (!window.fetch) return;
+    fetch('https://open.er-api.com/v6/latest/USD').then(function(r){ return r.json(); }).then(function(j){
+      if (!j || !j.rates || !j.rates[cur]) return;
+      try { localStorage.setItem(FX_KEY, JSON.stringify({ t: Date.now(), r: j.rates })); } catch(e){}
+      cb(j.rates[cur]);
+    }).catch(function(){});
+  }
+
+  /* Preenche o que a página marcou:
+       [data-usd="9.97"]  -> valor convertido (ex. "$198,52 MXN")
+       .js-loc-country    -> nome do país      .js-loc-flag -> bandeira
+       .js-loc            -> blocos que só aparecem quando há preço local  */
+  S.localizar = function(){
+    var cc = S.pais(), p = PAISES[cc];
+    if (!p) return;
+    cotacao(p[1], function(rate){
+      S.local = { pais: cc, nombre: p[0], moneda: p[1], tasa: rate };
+      var flag = String.fromCodePoint(127397 + cc.charCodeAt(0), 127397 + cc.charCodeAt(1));
+      document.querySelectorAll('[data-usd]').forEach(function(el){
+        el.textContent = S.dinero(parseFloat(el.getAttribute('data-usd')) * rate, cc, p[1]);
+      });
+      document.querySelectorAll('.js-loc-country').forEach(function(el){ el.textContent = p[0]; });
+      document.querySelectorAll('.js-loc-flag').forEach(function(el){ el.textContent = flag; });
+      document.querySelectorAll('.js-loc').forEach(function(el){ el.hidden = false; });
+    });
+  };
+
   // escapa texto dos depoimentos antes de pôr no HTML
   var esc = function(s){ return String(s || '').replace(/[&<>"']/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };

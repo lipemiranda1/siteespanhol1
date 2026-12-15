@@ -149,6 +149,15 @@ section{padding:58px 0}
 .plan.full{border:3px solid var(--gold);box-shadow:0 18px 40px rgba(60,40,0,.15)}
 .plan.full .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--night);font-weight:800;font-size:.75rem;letter-spacing:.08em;padding:5px 14px;border-radius:99px;white-space:nowrap}
 .plan.basic .now{font-size:2rem;color:var(--ink)}
+.plan .local{display:inline-block;background:#eaf7ee;border:2px solid var(--green);border-radius:14px;padding:8px 14px;margin:6px 0;font-size:.98rem;line-height:1.35}
+.plan .local b{color:var(--green);font-size:1.25rem;white-space:nowrap}
+.plan .perday{font-size:.9rem;color:var(--ink);margin-bottom:4px}
+.plan .perday b,.nowrap{white-space:nowrap}
+.plan .loc-sm{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.hero-price .loc{display:block;font-size:.95rem;color:#bfe9cc;margin-top:2px}
+.sticky .p em{color:#8fe0a9;font-style:normal;font-weight:600;font-size:.74rem;display:block;white-space:nowrap}
+.paytips{list-style:none;margin:12px auto 0;max-width:560px;padding:12px 14px;background:#fff8e6;border-radius:12px;font-size:.86rem;color:var(--muted);display:grid;gap:6px}
+.mloc{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
 @media(max-width:699px){.plan.full{order:-1}}
 .tag{display:inline-block;background:var(--gold);color:var(--night);font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:6px;vertical-align:middle}
 .unlock{display:inline-block;background:var(--green);color:#fff;font-size:.74rem;font-weight:800;padding:4px 10px;border-radius:99px;margin-bottom:6px}
@@ -194,6 +203,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 .mbox .code{display:inline-block;border:2px dashed var(--gold-deep);padding:4px 12px;border-radius:8px;font-weight:800;letter-spacing:.1em;margin-top:4px}
 .mbox .no{display:block;margin-top:10px;color:var(--muted);font-size:.85rem;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.cta{animation:none}.mbox{animation:none}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -209,7 +219,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 
     <img class="cover" src="checkout-banners/capa-produto-600x600.png" alt="Los Secretos de Salomón – Los 7 Pilares de la Riqueza" width="600" height="600" fetchpriority="high">
 
-    <div class="hero-price">Hoy desde <b class="js-from">US$ 4,97</b> · pago único</div>
+    <div class="hero-price">Hoy desde <b class="js-from">US$ 4,97</b> · pago único<span class="loc js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span>: solo ≈ <span class="js-loc-from nowrap"></span></span></div>
     <a class="cta" href="#planes">QUIERO MI ACCESO<small>Elige tu plan abajo 👇</small></a>
     <div class="trust"><span>⚡ Acceso inmediato</span><span>💳 Pago único</span><span>🔒 Compra 100% segura</span><span>🛡️ Garantía de 7 días</span></div>
   </div>
@@ -306,7 +316,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
           <li class="no">Bono: Planilla "Mayordomo Fiel"</li>
           <li class="no">Bono: Clase "Blindaje Mental"</li>
         </ul>
-        <div class="pp"><div class="now js-basic">US$ 4,97</div><small>pago único</small></div>
+        <div class="pp"><div class="now js-basic">US$ 4,97</div><span class="loc-sm js-loc" hidden>≈ <span class="js-loc-basic nowrap"></span></span><small>pago único</small></div>
         <a class="cta ghost" id="ctaBasic" href="#">QUIERO SOLO EL BÁSICO</a>
       </div>
 
@@ -323,14 +333,20 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
         </ul>
         <div class="pp">
           <div class="unlock" id="unlockBadge" hidden>🔓 PRECIO DESBLOQUEADO EN TU DIAGNÓSTICO</div>
-          <div>Valor total: <s class="js-anchor">US$ 67</s></div>
+          <div>Valor total: <s class="js-anchor">US$ 67</s><span class="js-loc nowrap" hidden> (≈ <s class="js-loc-anchor"></s>)</span></div>
           <div class="now js-price">US$ 9,97</div>
-          <small>pago único · convertido a tu moneda</small>
+          <div class="local js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span> eso es solo<br><b>≈ <span class="js-loc-price"></span></b></div>
+          <div class="perday js-loc" hidden>Menos de <b>≈ <span class="js-loc-day"></span></b> por cada día del Plan de 21 Días</div>
+          <small>pago único</small>
         </div>
         <a class="cta js-checkout" href="#">QUIERO EL PLAN COMPLETO<small>Acceso inmediato por correo</small></a>
       </div>
     </div>
     <p class="paynote">🔒 Pago seguro por Hotmart · Tarjeta, PayPal y medios de pago locales · 🛡️ 7 días de garantía</p>
+    <ul class="paytips">
+      <li>🧾 El precio puede incluir impuestos de tu país. Verás el total exacto en tu moneda antes de pagar.</li>
+      <li>📲 Si tu banco pide confirmar la compra, apruébala en la app del banco y vuelve a esta página para terminar.</li>
+    </ul>
   </div>
 </section>
 
@@ -374,7 +390,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p"><small>Plan completo</small><span class="js-price">US$ 9,97</span></div>
+  <div class="p"><small>Plan completo</small><span class="js-price">US$ 9,97</span><em class="js-loc" hidden>≈ <span class="js-loc-price"></span></em></div>
   <a class="js-checkout" href="#">QUIERO MI ACCESO</a>
 </div>
 
@@ -386,7 +402,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
     <span class="flash">⚡ OFERTA RELÁMPAGO</span>
     <h3 id="mTitle">¡Espera! Llévate el Plan Completo con descuento</h3>
     <p>Guía + Plan de 21 días + 3 bonos, con tu cupón ya aplicado:</p>
-    <div class="mp"><s class="js-price">US$ 9,97</s><b id="mPrice">US$ 7,98</b></div>
+    <div class="mp"><s class="js-price">US$ 9,97</s><b id="mPrice">US$ 7,98</b><span class="mloc js-loc" hidden>≈ <span class="js-loc-coupon"></span></span></div>
     <div>Cupón: <span class="code" id="mCode">SABIO</span></div>
     <a class="cta" id="mCta" href="#">SÍ, QUIERO EL COMPLETO CON DESCUENTO</a>
     <a class="no" id="mNo" href="#">No, gracias</a>
@@ -413,6 +429,13 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
   each('.js-basic', function(el){ el.textContent = S.fmt(S.BASICO.price); });
   each('.js-from', function(el){ el.textContent = S.fmt(hasBasic ? S.BASICO.price : S.current.price); });
   if (S.unlocked) $('unlockBadge').hidden = false;
+
+  // preço na moeda do visitante (aproximado; ver config.js)
+  var usd = { '.js-loc-price': S.current.price, '.js-loc-anchor': S.ANCHOR, '.js-loc-day': S.current.price / 21,
+              '.js-loc-basic': S.BASICO.price, '.js-loc-from': hasBasic ? S.BASICO.price : S.current.price,
+              '.js-loc-coupon': couponPrice || S.current.price };
+  Object.keys(usd).forEach(function(sel){ each(sel, function(el){ el.setAttribute('data-usd', usd[sel]); }); });
+  S.localizar();
 
   // links do checkout
   var email = qs.get('email');

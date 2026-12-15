@@ -122,6 +122,9 @@ input[type=email]{width:100%;padding:17px 16px;border-radius:12px;border:1.5px s
 .offer .price .was s{color:var(--red)}
 .offer .price .now{font-size:2.8rem;font-weight:800;color:#1f7a3f;line-height:1.05}
 .offer .price small{display:block;color:#6b604a;font-size:.82rem}
+.offer .price .local{display:inline-block;background:#eaf7ee;border:2px solid #1f7a3f;border-radius:12px;padding:6px 12px;margin:4px 0 6px;font-size:.95rem;color:#2a2418}
+.offer .price .local b{color:#1f7a3f;white-space:nowrap}
+.paytips{list-style:none;margin:12px 0 0;padding:10px 12px;background:#fff8e6;border-radius:10px;font-size:.82rem;color:#6b604a;display:grid;gap:5px;text-align:left}
 .offer .btn{margin-top:14px}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:.8rem;color:#6b604a;margin-top:12px}
 .testi{display:grid;gap:10px;margin-bottom:18px}
@@ -132,6 +135,7 @@ input[type=email]{width:100%;padding:17px 16px;border-radius:12px;border:1.5px s
 .guar{display:flex;gap:12px;align-items:center;font-size:.9rem;color:#e4d7b8;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:6px}
 .guar b{font-family:Cinzel,serif;font-size:1.6rem;color:var(--gold-2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -299,9 +303,14 @@ input[type=email]{width:100%;padding:17px 16px;border-radius:12px;border:1.5px s
       <div class="price">
         <div class="was">Precio regular: <s id="oRegular"></s></div>
         <div class="now" id="oPrice"></div>
-        <small>Tu precio desbloqueado · Pago único · Se convierte a tu moneda</small>
+        <div class="local js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span> eso es solo <b>≈ <span class="js-loc-price"></span></b></div>
+        <small>Tu precio desbloqueado · Pago único</small>
       </div>
       <a class="btn pulse" id="cta" href="#">QUIERO MI PLAN AHORA →<small>Acceso inmediato a tu correo</small></a>
+      <ul class="paytips">
+        <li>🧾 El precio puede incluir impuestos de tu país. Verás el total exacto en tu moneda antes de pagar.</li>
+        <li>📲 Si tu banco pide confirmar la compra, apruébala en la app del banco y vuelve a esta página para terminar.</li>
+      </ul>
       <div class="trust"><span>🔒 Pago seguro Hotmart</span><span>💳 Tarjeta, PayPal o efectivo</span><span>📱 Lee en el celular</span></div>
     </div>
 
@@ -446,6 +455,8 @@ input[type=email]{width:100%;padding:17px 16px;border-radius:12px;border:1.5px s
     document.getElementById('oPilar').textContent = P.s;
     document.getElementById('oRegular').textContent = S.fmt(S.REGULAR.price);
     document.getElementById('oPrice').textContent = S.fmt(S.QUIZ.price);
+    document.querySelectorAll('.js-loc-price').forEach(function(el){ el.setAttribute('data-usd', S.QUIZ.price); });
+    S.localizar();
 
     // link da página de vendas (preço desbloqueado, pilar, e-mail, utm, variante)
     var v = new URL('ventas.html', location.href);
