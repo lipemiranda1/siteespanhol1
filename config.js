@@ -97,6 +97,10 @@ window.SALOMON = {
   };
   var SEM_DECIMAIS = { CLP:1, COP:1, PYG:1, ARS:1, CRC:1 };
   var FX_KEY = 'salomon_fx';
+  // A Hotmart converte com câmbio ~6% acima do mercado (conferido em 15/12/2026: MX e CO batem com 1.06).
+  var HOTMART_SPREAD = 1.06;
+  // Imposto que a Hotmart SOMA no checkout (México mostra "IVA incluido"). Conferir outros países no checkout.
+  var IVA = { MX: 0.16 };
 
   S.pais = function(){
     var forced = (new URLSearchParams(location.search).get('pais') || '').toUpperCase();
@@ -145,11 +149,14 @@ window.SALOMON = {
     var cc = S.pais(), p = PAISES[cc];
     if (!p) return;
     cotacao(p[1], function(rate){
-      S.local = { pais: cc, nombre: p[0], moneda: p[1], tasa: rate };
+      var iva = IVA[cc] || 0;
+      rate = rate * HOTMART_SPREAD * (1 + iva);   // mesmo total que a pessoa verá no checkout
+      S.local = { pais: cc, nombre: p[0], moneda: p[1], tasa: rate, iva: iva };
       var flag = String.fromCodePoint(127397 + cc.charCodeAt(0), 127397 + cc.charCodeAt(1));
       document.querySelectorAll('[data-usd]').forEach(function(el){
         el.textContent = S.dinero(parseFloat(el.getAttribute('data-usd')) * rate, cc, p[1]);
       });
+      if (iva) document.querySelectorAll('.js-loc-price').forEach(function(el){ el.textContent += ' (IVA incl.)'; });
       document.querySelectorAll('.js-loc-country').forEach(function(el){ el.textContent = p[0]; });
       document.querySelectorAll('.js-loc-flag').forEach(function(el){ el.textContent = flag; });
       document.querySelectorAll('.js-loc').forEach(function(el){ el.hidden = false; });
