@@ -17,7 +17,7 @@
 (function(S){
   var qs = new URLSearchParams(location.search);
   S.unlocked = S.isUnlocked(qs);           // veio do quiz (ou já fez o quiz neste aparelho)
-  S.current  = S.tier(S.unlocked);
+  S.current  = S.QUIZ;                     // preço de venda é sempre US$ 9,97 (19,97 é só âncora)
 })(window.SALOMON);
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -296,7 +296,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
       <div class="price">
         <div class="unlock" id="unlockBadge" hidden>🔓 PRECIO DESBLOQUEADO EN TU DIAGNÓSTICO</div>
         <div class="from">Valor total: <s class="js-anchor">US$ 67</s><span class="js-loc loc-anchor" hidden> (≈ <s class="js-loc-anchor"></s>)</span></div>
-        <div class="from" id="regularLine" hidden>Precio regular: <s class="js-regular">US$ 14,90</s></div>
+        <div class="from" id="regularLine">Precio regular: <s class="js-regular">US$ 14,90</s></div>
         <div class="now js-price">US$ 9,90</div>
         <div class="local js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span> eso es solo<br><b>≈ <span class="js-loc-price"></span></b></div>
         <div class="perday js-loc" hidden>Menos de <b>≈ <span class="js-loc-day"></span></b> por cada día del Plan de 21 Días</div>
@@ -375,14 +375,14 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
   document.querySelectorAll('.js-price').forEach(function(el){ el.textContent = S.fmt(S.current.price); });
   document.querySelectorAll('.js-anchor').forEach(function(el){ el.textContent = 'US$ ' + S.ANCHOR; });
   document.querySelectorAll('.js-regular').forEach(function(el){ el.textContent = S.fmt(S.REGULAR.price); });
-  if (S.unlocked) { document.getElementById('unlockBadge').hidden = false; document.getElementById('regularLine').hidden = false; }
+  if (S.unlocked) document.getElementById('unlockBadge').hidden = false;
 
   // preço na moeda do visitante (aproximado; ver config.js)
   var usd = { '.js-loc-price': S.current.price, '.js-loc-anchor': S.ANCHOR, '.js-loc-day': S.current.price / 21 };
   Object.keys(usd).forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ el.setAttribute('data-usd', usd[sel]); }); });
   S.localizar();
 
-  var href = S.checkoutUrl({ qs: qs, unlocked: S.unlocked, email: qs.get('email'), variant: qs.get('v') });
+  var href = S.checkoutUrl({ qs: qs, unlocked: true, email: qs.get('email'), variant: qs.get('v') });
   document.querySelectorAll('.js-checkout').forEach(function(a){ a.href = href; });
 
   S.renderTestimonios(document.getElementById('testiList'), document.getElementById('depo'));

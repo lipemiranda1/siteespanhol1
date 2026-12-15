@@ -19,7 +19,7 @@
 (function(S){
   var qs = new URLSearchParams(location.search);
   S.unlocked = S.isUnlocked(qs);
-  S.current  = S.tier(S.unlocked);
+  S.current  = S.QUIZ;                     // preço de venda é sempre US$ 9,97 (19,97 é só âncora)
 })(window.SALOMON);
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -334,6 +334,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
         <div class="pp">
           <div class="unlock" id="unlockBadge" hidden>🔓 PRECIO DESBLOQUEADO EN TU DIAGNÓSTICO</div>
           <div>Valor total: <s class="js-anchor">US$ 67</s><span class="js-loc nowrap" hidden> (≈ <s class="js-loc-anchor"></s>)</span></div>
+          <div>Precio regular: <s class="js-regular">US$ 19,97</s></div>
           <div class="now js-price">US$ 9,97</div>
           <div class="local js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span> eso es solo<br><b>≈ <span class="js-loc-price"></span></b></div>
           <div class="perday js-loc" hidden>Menos de <b>≈ <span class="js-loc-day"></span></b> por cada día del Plan de 21 Días</div>
@@ -425,6 +426,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
   var hasCoupon = !!(S.CUPON && S.CUPON.code);
   var couponPrice = hasCoupon ? Math.round(S.current.price * (100 - S.CUPON.pct)) / 100 : 0;
   each('.js-price', function(el){ el.textContent = S.fmt(S.current.price); });
+  each('.js-regular', function(el){ el.textContent = S.fmt(S.REGULAR.price); });
   each('.js-anchor', function(el){ el.textContent = 'US$ ' + S.ANCHOR; });
   each('.js-basic', function(el){ el.textContent = S.fmt(S.BASICO.price); });
   each('.js-from', function(el){ el.textContent = S.fmt(hasBasic ? S.BASICO.price : S.current.price); });
@@ -439,7 +441,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 
   // links do checkout
   var email = qs.get('email');
-  var fullHref = S.checkoutUrl({ qs: qs, unlocked: S.unlocked, email: email, variant: variant });
+  var fullHref = S.checkoutUrl({ qs: qs, unlocked: true, email: email, variant: variant });
   each('.js-checkout', function(a){ a.href = fullHref; });
 
   if (hasBasic) {
@@ -464,7 +466,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
   if (hasCoupon) {
     $('mPrice').textContent = S.fmt(couponPrice);
     $('mCode').textContent = S.CUPON.code;
-    $('mCta').href = S.checkoutUrl({ qs: qs, unlocked: S.unlocked, email: email, coupon: S.CUPON.code, variant: variant + '-cupon' });
+    $('mCta').href = S.checkoutUrl({ qs: qs, unlocked: true, email: email, coupon: S.CUPON.code, variant: variant + '-cupon' });
     if (hasBasic) $('ctaBasic').addEventListener('click', function(e){ if (openFlash(true)) e.preventDefault(); });
     document.addEventListener('mouseout', function(e){
       if (!e.relatedTarget && e.clientY <= 0 && matchMedia('(min-width:900px)').matches) openFlash(false);

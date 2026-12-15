@@ -13,8 +13,8 @@ window.SALOMON = {
   // O preço aqui TEM que ser igual ao preço da oferta na Hotmart.
   // Enquanto "offer" estiver vazio, o checkout cobra a oferta padrão do produto.
   // QUIZ = preço padrão do produto na Hotmart (US$ 9,97), por isso offer vazio.
-  // REGULAR = crie uma oferta de US$ 19,97 na Hotmart e cole o código dela aqui.
-  REGULAR: { price: 19.97, offer: '' },   // preço cheio: tráfego direto, remarketing, afiliados
+  // REGULAR = só âncora riscada ("precio regular") e preço inicial da animação do quiz. A venda é sempre QUIZ (US$ 9,97).
+  REGULAR: { price: 19.97, offer: '' },   // não é cobrado em lugar nenhum
   QUIZ:    { price: 9.97,  offer: '' },   // preço desbloqueado por quem termina o quiz
 
   ANCHOR: 67,                             // soma dos valores da pilha de oferta
