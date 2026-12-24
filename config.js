@@ -145,8 +145,22 @@ window.SALOMON = {
        [data-usd="9.97"]  -> valor convertido (ex. "$198,52 MXN")
        .js-loc-country    -> nome do país      .js-loc-flag -> bandeira
        .js-loc            -> blocos que só aparecem quando há preço local  */
+  /* Meios de pagamento sem cartão que a Hotmart oferece em cada país (ajuda da Hotmart, dez/2026).
+     Preenche .js-pay com o texto do país; sem país conhecido fica o texto genérico do HTML. */
+  var PAGO_LOCAL = {
+    MX: 'en efectivo en <b>OXXO</b> o por transferencia <b>SPEI</b>',
+    CO: 'con <b>Nequi</b>, <b>PSE</b> o en efectivo en <b>Efecty</b>',
+    PE: 'con <b>Yape</b> o en efectivo con <b>PagoEfectivo</b>'
+  };
+  S.pagoLocal = function(){
+    var t = PAGO_LOCAL[S.pais()];
+    if (!t) return;
+    document.querySelectorAll('.js-pay').forEach(function(el){ el.innerHTML = t; });
+  };
+
   S.localizar = function(){
     var cc = S.pais(), p = PAISES[cc];
+    S.pagoLocal();
     if (!p) return;
     cotacao(p[1], function(rate){
       var iva = IVA[cc] || 0;
