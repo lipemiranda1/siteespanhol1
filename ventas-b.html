@@ -206,6 +206,10 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 .mbox .no{display:block;margin-top:10px;color:var(--muted);font-size:.85rem;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.cta{animation:none}.mbox{animation:none}}
 [hidden]{display:none!important}
+.fono{width:min(260px,70vw);margin:26px auto 8px;border:9px solid #17110a;border-radius:38px;overflow:hidden;box-shadow:0 0 0 1.5px var(--gold-deep),0 24px 50px rgba(0,0,0,.45)}
+.fono img{width:100%;height:auto;display:block}
+.track .shot{flex:0 0 auto;width:min(250px,70vw);height:auto;border-radius:22px;border:6px solid #17110a;scroll-snap-align:center;display:block}
+@media(max-width:360px){.price .local b,.price .perday b,.pp .local b,.pp .perday b,.nowrap{white-space:normal!important}.plans>*{min-width:0}}
 </style>
 </head>
 <body>
@@ -216,10 +220,10 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 <header class="hero">
   <div class="wrap">
     <span class="badge">👑 La sabiduría del rey más rico de la historia</span>
-    <h1>Los 7 Pilares de la Riqueza<em>según el rey Salomón</em></h1>
-    <p class="sub">El plan práctico de <b class="gold">21 días</b> para ordenar tus finanzas con lo que la Biblia enseña: <b>10 minutos al día</b>, desde tu celular, aunque hoy ganes poco o tengas deudas.</p>
+    <h1>La app para ordenar tu dinero<em>con los 7 pilares de Salomón</em></h1>
+    <p class="sub">Diagnóstico, plan de <b class="gold">21 días</b>, control de gastos y 18 ideas de ingreso extra, con lo que la Biblia enseña: <b>10 minutos al día</b>, desde tu celular, aunque hoy ganes poco o tengas deudas.</p>
 
-    <img class="cover" src="checkout-banners/capa-produto-600x600.png" alt="Los Secretos de Salomón – Los 7 Pilares de la Riqueza" width="600" height="600" fetchpriority="high">
+    <div class="fono"><img src="img-app/hoy.webp" width="780" height="1600" alt="Pantalla de inicio de la app con la tarea del día" fetchpriority="high"></div>
 
     <div class="hero-price">Hoy desde <b class="js-from">US$ 4,97</b> · pago único<span class="loc js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span>: solo ≈ <span class="js-loc-from nowrap"></span></span></div>
     <a class="cta" href="#planes">QUIERO MI ACCESO<small>Elige tu plan abajo 👇</small></a>
@@ -227,20 +231,21 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
   </div>
 </header>
 
-<!-- 2. MIRA POR DENTRO — páginas de exemplo feitas em HTML.
-     Quando tiver prints reais da guia, troque cada <div class="page"> por <img class="page" src="..."> -->
+<!-- 2. MIRA POR DENTRO — telas reais do app, com dados de exemplo -->
 <section class="inside">
   <div class="wrap">
     <span class="eyebrow">Mira por dentro</span>
-    <h2>Así es la guía que vas a recibir</h2>
-    <p class="swipe">Desliza para ver las páginas 👉</p>
+    <h2>Así es la app que vas a usar</h2>
+    <p class="swipe">Desliza para ver las pantallas 👉 (datos de ejemplo)</p>
     <div class="track" id="track">
-      <div class="page dark"><div style="font-size:2.4rem">👑</div><h4>Los Secretos de Salomón</h4><div class="ph" style="color:#e9d49b">Los 7 Pilares de la Riqueza</div><p style="margin-top:14px;opacity:.85">Guía práctica + Plan de 21 días</p></div>
-      <div class="page"><div class="ph">Contenido</div><h4>Tu camino en 7 pilares</h4><ol><li>El Pilar de la Sabiduría</li><li>El Pilar de la Diligencia</li><li>El Pilar del Granero</li><li>El Pilar de la Libertad</li><li>El Pilar de la Generosidad</li><li>El Pilar de la Multiplicación</li><li>El Pilar del Legado</li></ol><p style="margin-top:10px"><b>+ Plan de 21 Días del Granero</b></p><span class="num">2</span></div>
-      <div class="page"><div class="ph">Pilar III</div><h4>El Pilar del Granero</h4><div class="vs">"En casa del sabio hay tesoro precioso y aceite."<br>— Proverbios 21:20</div><p>José guardó en los años de abundancia para sostener a todo Egipto en los años de escasez. El principio es el mismo para tu casa: <b>primero se guarda, después se gasta</b>.</p><div class="box-a">✍️ <b>Acción de hoy:</b> separa una cantidad fija (aunque sea pequeña) apenas recibas tu dinero.</div><span class="num">23</span></div>
-      <div class="page"><div class="ph">Plan de 21 días</div><h4>Día 1: Mira tu realidad</h4><p>Anota todo lo que entró y salió esta semana. Sin culpa: solo para ver.</p><ul><li>☐ Lista de ingresos</li><li>☐ Lista de gastos fijos</li><li>☐ Lista de deudas</li></ul><div class="box-a">🙏 <b>Oración del día:</b> "Señor, dame sabiduría para administrar lo que pones en mis manos."</div><span class="num">41</span></div>
-      <div class="page"><div class="ph">Bono · Planilla Mayordomo Fiel</div><h4>Tu presupuesto del mes</h4><table><tr><td>Ingresos</td><td>100%</td></tr><tr><td>🌾 Diezmo y ofrenda</td><td>10%</td></tr><tr><td>🏺 Granero (ahorro)</td><td>10%</td></tr><tr><td>🏠 Hogar y comida</td><td>50%</td></tr><tr><td>⛓️ Deudas</td><td>20%</td></tr><tr><td>🎯 Otros</td><td>10%</td></tr></table><p style="margin-top:10px;font-size:.7rem;color:var(--muted)">Ejemplo ilustrativo. Ajusta a tu realidad.</p></div>
-      <div class="page dark"><div class="ph" style="color:#e9d49b">Bono · Versículo del día 7</div><h4 style="font-size:1.1rem;margin-top:14px">"Los pensamientos del diligente ciertamente tienden a la abundancia."</h4><p style="opacity:.8">Proverbios 21:5</p><p style="margin-top:16px;font-size:.7rem;opacity:.7">30 fondos de pantalla, uno para cada día</p></div>
+      <img class="shot" src="img-app/raiz.webp" width="780" height="1600" loading="lazy" alt="Diagnóstico de los 7 pilares">
+      <img class="shot" src="img-app/plan.webp" width="780" height="1600" loading="lazy" alt="Plan de 21 días">
+      <img class="shot" src="img-app/dinero.webp" width="780" height="1600" loading="lazy" alt="Control de gastos">
+      <img class="shot" src="img-app/deudas.webp" width="780" height="1600" loading="lazy" alt="Orden para pagar deudas">
+      <img class="shot" src="img-app/granero.webp" width="780" height="1600" loading="lazy" alt="Meta de ahorro">
+      <img class="shot" src="img-app/ideas.webp" width="780" height="1600" loading="lazy" alt="Ideas de ingreso extra">
+      <img class="shot" src="img-app/ia.webp" width="780" height="1600" loading="lazy" alt="Ideas con inteligencia artificial">
+      <img class="shot" src="img-app/invertir.webp" width="780" height="1600" loading="lazy" alt="Guía antes de invertir">
     </div>
     <div class="dots" id="dots"></div>
   </div>
@@ -313,6 +318,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
         <p class="pdesc">Solo la guía principal</p>
         <ul>
           <li>✔ Los Secretos de Salomón: los 7 Pilares</li>
+          <li class="no">App El Granero de Salomón</li>
           <li class="no">Plan de 21 Días del Granero</li>
           <li class="no">Bono: 30 Versículos de Provisión</li>
           <li class="no">Bono: Planilla "Mayordomo Fiel"</li>
@@ -323,10 +329,11 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
       </div>
 
       <div class="plan full">
-        <span class="ribbon">⭐ EL MÁS ELEGIDO</span>
+        <span class="ribbon">⭐ EL MÁS COMPLETO</span>
         <h3>Plan Completo</h3>
-        <p class="pdesc">Guía + plan de 21 días + 3 bonos</p>
+        <p class="pdesc">App + guía + plan de 21 días + 3 bonos</p>
         <ul>
+          <li>✔ <b>App El Granero de Salomón</b> con 18 ideas de ingreso</li>
           <li>✔ <b>Los Secretos de Salomón:</b> los 7 Pilares</li>
           <li>✔ <b>Plan de 21 Días del Granero</b></li>
           <li>✔ <span class="tag">BONO</span>30 Versículos de Provisión</li>
@@ -367,8 +374,11 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 <section style="background:var(--parch-2)">
   <div class="wrap">
     <h2>Preguntas frecuentes</h2>
-    <details id="faqPlans" hidden><summary>¿Qué diferencia hay entre los planes?</summary><p>El Plan Básico trae solo la guía de los 7 Pilares. El Plan Completo trae la guía, el Plan de 21 Días del Granero (una acción por día) y los 3 bonos. Por eso es el más elegido.</p></details>
-    <details><summary>¿Cómo recibo el material?</summary><p>Apenas se apruebe tu pago, recibes un correo de Hotmart con tu acceso. Puedes leerlo en el celular, la tableta o la computadora.</p></details>
+    <details id="faqPlans" hidden><summary>¿Qué diferencia hay entre los planes?</summary><p>El Plan Básico trae solo la guía de los 7 Pilares. El Plan Completo trae la app, la guía, el Plan de 21 Días del Granero (una acción por día) y los 3 bonos.</p></details>
+    <details><summary>¿Cómo recibo la app?</summary><p>Apenas se apruebe tu pago, Hotmart te envía un correo con tu acceso a la app, la guía y los bonos. Abres el enlace, creas tu cuenta y empiezas.</p></details>
+    <details><summary>¿Tengo que descargarla de una tienda?</summary><p>No. Se abre en el navegador de tu celular o computadora. Si quieres, puedes agregarla a la pantalla de inicio como cualquier otra app.</p></details>
+    <details><summary>¿La app se conecta a mi banco?</summary><p>No. Nunca te pide claves ni datos bancarios. Tú anotas tus gastos y ella hace las cuentas.</p></details>
+    <details><summary>¿Me garantiza ganar dinero?</summary><p>No, y desconfía de quien lo haga. Te da ideas, pasos y herramientas. El resultado depende de tu zona, tu tiempo y tu constancia.</p></details>
     <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. El pago se muestra en tu moneda local y acepta tarjeta, PayPal y, según el país, efectivo o transferencia.</p></details>
     <details><summary>¿Es un pago único o una suscripción?</summary><p>Es un pago único (convertido a tu moneda). No hay cobros mensuales.</p></details>
     <details><summary>¿Cuánto tiempo necesito por día?</summary><p>Unos 10 minutos: una lectura corta y una acción práctica.</p></details>
@@ -405,7 +415,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
     <button class="x" id="mClose" aria-label="Cerrar">×</button>
     <span class="flash">⚡ OFERTA RELÁMPAGO</span>
     <h3 id="mTitle">¡Espera! Llévate el Plan Completo con descuento</h3>
-    <p>Guía + Plan de 21 días + 3 bonos, con tu cupón ya aplicado:</p>
+    <p>App + guía + Plan de 21 días + 3 bonos, con tu cupón ya aplicado:</p>
     <div class="mp"><s class="js-price">US$ 9,97</s><b id="mPrice">US$ 7,98</b><span class="mloc js-loc" hidden>≈ <span class="js-loc-coupon"></span></span></div>
     <div>Cupón: <span class="code" id="mCode">SABIO</span></div>
     <a class="cta" id="mCta" href="#">SÍ, QUIERO EL COMPLETO CON DESCUENTO</a>

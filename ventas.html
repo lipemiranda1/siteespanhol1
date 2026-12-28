@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Los Secretos de Salomón | Los 7 Pilares de la Riqueza</title>
-<meta name="description" content="La guía práctica de 21 días para ordenar tus finanzas con la sabiduría del rey Salomón.">
+<title>El Granero de Salomón | App + guía para ordenar tu dinero en 21 días</title>
+<meta name="description" content="Una app con diagnóstico, plan de 21 días, control de gastos, deudas e ideas de ingreso extra, con la sabiduría del rey Salomón.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -178,117 +178,171 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 .sticky a{flex:1;text-align:center;background:#2fb35d;color:#fff;font-weight:800;text-decoration:none;padding:14px;border-radius:10px}
 @media(min-width:900px){.sticky{display:none}}
 @media (prefers-reduced-motion:reduce){.cta{animation:none}}
+
+/* ---------- APP: elemento principal da página ---------- */
+.fono{width:min(270px,72vw);border:9px solid #17110a;border-radius:38px;background:#17110a;overflow:hidden;box-shadow:0 0 0 1.5px var(--gold-deep),0 24px 50px rgba(0,0,0,.4);flex:none}
+.fono img{width:100%;height:auto;border-radius:29px}
+.trio{display:flex;justify-content:center;align-items:center;margin:34px 0 10px;position:relative}
+.trio .fono:nth-child(2){position:relative;z-index:2}
+.trio .fono:nth-child(1),.trio .fono:nth-child(3){width:min(210px,52vw);opacity:.85}
+.trio .fono:nth-child(1){margin-right:-90px}.trio .fono:nth-child(3){margin-left:-90px}
+.hero .precio{font-size:1.05rem;margin-top:22px;color:#fff}
+.hero .precio b{font-size:1.5rem;color:var(--gold-2)}
+.hero .precio .js-loc{display:block;color:#e4d7b8;font-size:.95rem}
+.ej{text-align:center;font-size:.82rem;color:var(--muted);margin-top:14px}
+.hero .ej{color:#bfb091}
+.func{display:grid;gap:22px;justify-items:center;padding:38px 0}
+.func+.func{border-top:1px solid #e3d3a8}
+.func h3{font-size:1.45rem;margin-bottom:10px}
+.func ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.func li{padding-left:28px;position:relative}
+.func li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.func .txt{max-width:440px}
+@media(min-width:700px){.func{grid-template-columns:1fr 1fr;align-items:center;gap:40px}.func:nth-of-type(even) .fono{order:-1}}
+.mas{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:8px}
+.mas div{background:#fff;border-radius:var(--radius);padding:16px}
+.mas b{display:block;line-height:1.3;margin:4px 0}
+.mas span{font-size:1.6rem}.mas p{font-size:.9rem;color:var(--muted);line-height:1.45}
+@media(max-width:400px){.mas{grid-template-columns:1fr}}
+.item.app{background:#fff8e6;margin:0 -10px;padding:16px 10px;border-radius:12px;border:0}
+.item.app b{font-size:1.1rem}
+.incl{color:var(--green);font-weight:800;white-space:nowrap}
+.pilares{list-style:none;display:grid;gap:10px}
+.pilares li{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #3a2c10;padding-bottom:10px}
+.pilares i{font:800 1.1rem Cinzel,serif;color:var(--gold);min-width:34px}
+.pilares b{color:var(--gold-2)}
 [hidden]{display:none!important}
+@media(max-width:360px){.price .local b,.price .perday b,.pp .local b,.pp .perday b,.nowrap{white-space:normal!important}.plans>*{min-width:0}}
 </style>
 </head>
 <body>
 
 <div class="topbar" id="topbar">✨ Precio especial de lanzamiento para Latinoamérica · Acceso inmediato</div>
 
-<!-- 1. HERO -->
+<!-- 1. HERO: o app é o produto -->
 <header class="hero">
   <div class="wrap">
-    <span class="badge">👑 La sabiduría del hombre más rico de la historia</span>
+    <span class="badge">📱 App + guía · La sabiduría de Salomón</span>
     <h1>Trabajas, oras y das lo mejor de ti…<br><em>¿por qué el dinero nunca alcanza?</em></h1>
-    <p class="sub">Descubre los <b class="gold">7 Pilares de la Riqueza</b> que el rey Salomón dejó escritos en Proverbios y Eclesiastés, convertidos en un <b>plan práctico de 21 días</b> para ordenar tus finanzas, salir del ciclo de la escasez y administrar con paz lo que Dios pone en tus manos.</p>
+    <p class="sub">La app que te muestra <b class="gold">dónde está la raíz del problema</b> y te guía durante <b class="gold">21 días</b> para ordenar tus gastos, salir de deudas y encontrar ideas de ingreso extra, con los principios que Salomón dejó escritos.</p>
 
-    <div class="book" aria-hidden="true">
-      <div class="crown">👑</div>
-      <b>Los Secretos de Salomón</b>
-      <span>Los 7 Pilares de la Riqueza</span>
+    <div class="trio">
+      <div class="fono"><img src="img-app/dinero.webp" width="780" height="1600" alt="Pantalla de control de gastos del mes"></div>
+      <div class="fono"><img src="img-app/hoy.webp" width="780" height="1600" alt="Pantalla de inicio con la tarea del día y el dinero que queda este mes" fetchpriority="high"></div>
+      <div class="fono"><img src="img-app/ideas.webp" width="780" height="1600" alt="Pantalla con ideas de ingreso extra"></div>
     </div>
+    <p class="ej">Pantallas reales de la app con datos de ejemplo</p>
 
-    <a class="cta" href="#oferta">QUIERO CONOCER LOS 7 PILARES<small>Guía digital · Acceso inmediato en tu celular</small></a>
-    <div class="trust"><span>🔒 Compra 100% segura</span><span>📱 Lee en el celular</span><span>🛡️ Garantía de 7 días</span></div>
+    <p class="precio">Hoy <b class="js-price">US$ 9,97</b> · un solo pago<span class="js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span>: ≈ <span class="js-loc-price"></span></span></p>
+    <a class="cta" href="#oferta">QUIERO MI ACCESO A LA APP<small>App + guía + plan de 21 días + 3 bonos</small></a>
+    <div class="trust"><span>📱 Funciona en tu celular</span><span>💳 Sin mensualidades</span><span>🛡️ Garantía de 7 días</span></div>
   </div>
 </header>
 
-<!-- 2. DOR / IDENTIFICAÇÃO -->
+<!-- 2. DOR -->
 <section class="pain">
   <div class="wrap">
     <span class="eyebrow">¿Te suena familiar?</span>
-    <h2>Si te identificas con al menos una de estas frases, esta guía es para ti</h2>
+    <h2>Si te pasa al menos una de estas cosas, esto es para ti</h2>
     <ul>
       <li>😔 El salario llega y en pocos días ya no queda nada.</li>
-      <li>💳 Las deudas se acumulan y sientes que trabajas solo para pagarlas.</li>
+      <li>💳 Sientes que trabajas solo para pagar deudas.</li>
       <li>🙏 Oras por tus finanzas, pero no sabes qué hacer en la práctica.</li>
-      <li>😟 Te da ansiedad pensar en una emergencia, porque no tienes ahorros.</li>
-      <li>🏠 Sueñas con darle una vida mejor a tu familia, pero no sabes por dónde empezar.</li>
+      <li>🌱 Quieres ganar un poco más, pero no sabes por dónde empezar.</li>
     </ul>
-    <p class="lead" style="margin-top:26px">No es falta de fe ni de esfuerzo. <b class="u">Es falta de un método.</b> Y ese método ya fue escrito hace 3.000 años.</p>
+    <p class="lead" style="margin-top:26px">No es falta de fe ni de esfuerzo. <b class="u">Es falta de un método que te acompañe cada día.</b></p>
   </div>
 </section>
 
-<!-- 3. HISTÓRIA / REVELAÇÃO -->
-<section class="story">
+<!-- 3. O APP POR DENTRO -->
+<section style="background:var(--parch-2)" id="app">
   <div class="wrap">
-    <span class="eyebrow">La historia que pocos conocen</span>
-    <h2>El rey que pidió sabiduría… y recibió riqueza</h2>
-    <p>Cuando Dios le dijo a Salomón <i>"pide lo que quieras"</i>, él no pidió oro. Pidió <b>sabiduría para administrar</b>. Y la Biblia cuenta que se convirtió en el rey más próspero de su época.</p>
-    <p>Lo que casi nadie te contó es que Salomón <b>dejó por escrito</b> cómo pensaba sobre el dinero: el trabajo, el ahorro, las deudas, la generosidad y la multiplicación. Está en Proverbios y Eclesiastés, pero disperso en cientos de versículos.</p>
-    <div class="verse">"Bienes, riquezas y honra te daré."<br><small>— 2 Crónicas 1:12</small></div>
-    <p><b>Los Secretos de Salomón</b> reúne esos principios en <b>7 pilares claros</b> y los traduce en acciones simples que puedes aplicar desde hoy, aunque ganes poco, aunque tengas deudas y aunque nunca hayas aprendido nada de finanzas.</p>
-  </div>
-</section>
+    <span class="eyebrow">Mira la app por dentro</span>
+    <h2>De la raíz del problema al primer paso</h2>
 
-<!-- 4. O QUE É O PRODUTO: 7 PILARES -->
-<section class="pillars">
-  <div class="wrap">
-    <span class="eyebrow" style="color:var(--gold)">Qué vas a aprender</span>
-    <h2>Los 7 Pilares de la Riqueza según Salomón</h2>
-    <div class="grid">
-      <div class="pillar"><div class="n">I</div><h3>El Pilar de la Sabiduría</h3><p>Por qué la prosperidad empieza en la mente, y cómo cambiar la forma en que ves el dinero.</p></div>
-      <div class="pillar"><div class="n">II</div><h3>El Pilar de la Diligencia</h3><p>Lo que Proverbios enseña sobre el trabajo que multiplica, y el que solo cansa.</p></div>
-      <div class="pillar"><div class="n">III</div><h3>El Pilar del Granero</h3><p>El método de José y Salomón para ahorrar aunque hoy sientas que no te sobra nada.</p></div>
-      <div class="pillar"><div class="n">IV</div><h3>El Pilar de la Libertad</h3><p>"El que toma prestado es siervo del que presta": un plan paso a paso para salir de las deudas.</p></div>
-      <div class="pillar"><div class="n">V</div><h3>El Pilar de la Generosidad</h3><p>Diezmo, ofrenda y siembra: cómo dar con propósito sin desordenar tu economía.</p></div>
-      <div class="pillar"><div class="n">VI</div><h3>El Pilar de la Multiplicación</h3><p>La parábola de los talentos aplicada: cómo hacer crecer lo poco que tienes.</p></div>
-      <div class="pillar" style="grid-column:1/-1"><div class="n">VII</div><h3>El Pilar del Legado</h3><p>Cómo construir estabilidad para tu familia y dejar herencia a los hijos de tus hijos (Proverbios 13:22).</p></div>
+    <article class="func">
+      <div class="txt"><h3>Descubre la raíz de tu escasez</h3><p>Respondes 8 preguntas y la app te muestra cómo están tus 7 pilares y cuál necesita atención primero.</p><ul><li>Un resultado claro, sin palabras de banco</li><li>Un primer paso para hoy mismo</li><li>Puedes repetirlo y ver qué cambió</li></ul></div>
+      <div class="fono"><img src="img-app/raiz.webp" width="780" height="1600" loading="lazy" alt="Resultado del diagnóstico con los 7 pilares"></div>
+    </article>
+
+    <article class="func">
+      <div class="txt"><h3>Un plan de 21 días que empieza por lo tuyo</h3><p>Cada día trae un versículo, una enseñanza corta, una oración y una tarea. El orden comienza por el pilar que más lo necesita.</p><ul><li>Unos 10 minutos al día</li><li>Ves tu avance día por día</li><li>Si un día no puedes, sigues donde quedaste</li></ul></div>
+      <div class="fono"><img src="img-app/plan.webp" width="780" height="1600" loading="lazy" alt="Plan de 21 días con los días completados"></div>
+    </article>
+
+    <article class="func">
+      <div class="txt"><h3>Sabes cuánto puedes gastar hoy</h3><p>Anotas lo que entra y lo que sale. La app te dice cuánto te queda, cuánto es por día y en qué se está yendo.</p><ul><li>En la moneda de tu país</li><li>Límites por categoría, con aviso si te pasas</li><li>Hecho para anotar en segundos</li></ul></div>
+      <div class="fono"><img src="img-app/dinero.webp" width="780" height="1600" loading="lazy" alt="Control de gastos por categoría"></div>
+    </article>
+
+    <article class="func">
+      <div class="txt"><h3>Un orden para salir de las deudas</h3><p>“El que toma prestado, siervo es del que empresta” (Proverbios 22:7). Escribes lo que debes y ves cuál pagar primero.</p><ul><li>Cuánto debes en total, sin sorpresas</li><li>Cuántos meses faltan con tu cuota, sin contar intereses</li><li>Cada pago hace avanzar la barra</li></ul></div>
+      <div class="fono"><img src="img-app/deudas.webp" width="780" height="1600" loading="lazy" alt="Lista de deudas en orden de pago"></div>
+    </article>
+
+    <article class="func">
+      <div class="txt"><h3>18 ideas para un ingreso extra</h3><p>Un test corto ordena los negocios según lo que sabes hacer, tu tiempo y tu dinero. Pasteles en vaso, comida por encargo, revender en Marketplace y 8 ideas con inteligencia artificial.</p><ul><li>Paso a paso y lista de materiales</li><li>Mensajes listos para WhatsApp</li><li>Calculadora para saber cuánto te queda</li></ul></div>
+      <div class="fono"><img src="img-app/ideas.webp" width="780" height="1600" loading="lazy" alt="Ideas de negocio ordenadas según tus talentos"></div>
+    </article>
+
+    <div class="mas">
+      <div><span>🏺</span><b>Mi Granero</b><p>Pon una meta y mira cómo se llena con cada ahorro.</p></div>
+      <div><span>🤖</span><b>Instrucciones para IA</b><p>Textos listos para copiar y pegar, aunque nunca la hayas usado.</p></div>
+      <div><span>▶️</span><b>Tutoriales elegidos</b><p>Listas gratuitas de YouTube en español, ordenadas por tema.</p></div>
+      <div><span>🛡️</span><b>Antes de invertir</b><p>Lo básico para cuidar tu dinero y reconocer una estafa.</p></div>
     </div>
-    <a class="cta" href="#oferta">QUIERO LOS 7 PILARES AHORA<small>Acceso inmediato · <span class="js-price">US$ 9,90</span><span class="js-loc" hidden> (≈ <span class="js-loc-price"></span>)</span></small></a>
+    <p class="ej">Pantallas reales de la app con datos de ejemplo</p>
+    <a class="cta" href="#oferta">QUIERO EMPEZAR CON LA APP<small><span class="js-price">US$ 9,97</span><span class="js-loc" hidden> (≈ <span class="js-loc-price"></span>)</span> · un solo pago</small></a>
   </div>
 </section>
 
-<!-- 5. TRANSFORMAÇÃO -->
+<!-- 4. COMO FUNCIONA -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Tu transformación</span>
-    <h2>Dónde estás hoy y adónde puedes llegar en 21 días</h2>
-    <div class="ba">
-      <div class="before"><h3>❌ Antes</h3><ul><li>No sabes adónde se va tu dinero</li><li>Deudas sin plan para pagarlas</li><li>Cero ahorro, miedo a imprevistos</li><li>Oras, pero sin dirección práctica</li><li>Discusiones en casa por dinero</li></ul></div>
-      <div class="after"><h3>✅ Después</h3><ul><li>Un presupuesto simple que sí funciona</li><li>Un plan claro para salir de las deudas</li><li>Tu primer "granero" de reserva</li><li>Fe y acción caminando juntas</li><li>Paz y unidad en las finanzas de tu hogar</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. COMO FUNCIONA -->
-<section style="background:var(--parch-2)">
-  <div class="wrap">
     <span class="eyebrow">Cómo funciona</span>
-    <h2>Simple, práctico y desde tu celular</h2>
+    <h2>Empiezas hoy, desde tu celular</h2>
     <div class="steps">
-      <div class="step"><div class="k">1</div><div><b>Recibes el acceso al instante</b><br>Apenas se confirme el pago, te llega un correo con el acceso a la guía.</div></div>
-      <div class="step"><div class="k">2</div><div><b>Lees un pilar por día</b><br>Lecturas cortas de 10 minutos, con el versículo, la enseñanza y una acción práctica.</div></div>
-      <div class="step"><div class="k">3</div><div><b>Aplicas el plan de 21 días</b><br>Una tarea concreta por día para ordenar, ahorrar y empezar a multiplicar.</div></div>
+      <div class="step"><div class="k">1</div><div><b>Recibes tu acceso por correo</b><br>Llega apenas se confirma el pago, con la guía, los bonos y el enlace a la app.</div></div>
+      <div class="step"><div class="k">2</div><div><b>Creas tu cuenta y haces el diagnóstico</b><br>Con tu correo y una contraseña. Se abre en el navegador, sin buscar en la tienda de aplicaciones.</div></div>
+      <div class="step"><div class="k">3</div><div><b>Das un paso cada día</b><br>Abres la app, haces la tarea y anotas tus gastos. Unos 10 minutos.</div></div>
     </div>
   </div>
 </section>
 
-<!-- 7. DEPOIMENTOS — preenchidos por config.js (TESTIMONIOS). Lista vazia = seção escondida. -->
+<!-- 5. HISTÓRIA + 7 PILARES -->
+<section class="pillars">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold)">De dónde viene el método</span>
+    <h2>El rey que pidió sabiduría… y recibió riqueza</h2>
+    <p style="margin-bottom:26px">Cuando Dios le dijo a Salomón “pide lo que quieras”, él no pidió oro. Pidió <b>sabiduría</b> (2 Crónicas 1). Lo que la Biblia enseña sobre trabajo, ahorro, deudas y generosidad está disperso en cientos de versículos. Nosotros lo reunimos en 7 pilares:</p>
+    <ul class="pilares">
+      <li><i>I</i><span><b>Sabiduría:</b> saber adónde va tu dinero.</span></li>
+      <li><i>II</i><span><b>Diligencia:</b> poner tu esfuerzo donde da fruto.</span></li>
+      <li><i>III</i><span><b>Granero:</b> guardar aunque hoy ganes poco.</span></li>
+      <li><i>IV</i><span><b>Libertad:</b> un camino para salir de las deudas.</span></li>
+      <li><i>V</i><span><b>Generosidad:</b> diezmo y ofrenda sin desordenarte.</span></li>
+      <li><i>VI</i><span><b>Multiplicación:</b> hacer crecer los talentos que ya tienes.</span></li>
+      <li><i>VII</i><span><b>Legado:</b> estabilidad para los tuyos.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. DEPOIMENTOS — preenchidos por config.js (TESTIMONIOS). Lista vazia = seção escondida. -->
 <section id="depo" hidden>
   <div class="wrap">
-    <span class="eyebrow">Lo que dicen nuestros lectores</span>
+    <span class="eyebrow">Lo que dicen quienes ya empezaron</span>
     <h2>Historias reales</h2>
     <div class="testi" id="testiList"></div>
   </div>
 </section>
 
-<!-- 8. OFERTA -->
+<!-- 7. OFERTA (o app entra como "incluida": não soma na âncora de US$ 67) -->
 <section class="offer" id="oferta">
   <div class="wrap">
     <span class="eyebrow">Todo lo que recibes hoy</span>
     <h2>Tu acceso completo</h2>
     <div class="box">
+      <div class="item app"><div><b>📱 App El Granero de Salomón</b><small>Diagnóstico, gastos, deudas, metas, 18 ideas de ingreso, tutoriales y calculadoras</small></div><span class="incl">INCLUIDA</span></div>
       <div class="item"><div><b>📖 Los Secretos de Salomón</b><small>Guía principal: los 7 Pilares de la Riqueza</small></div><span class="v">US$ 27</span></div>
       <div class="item"><div><b>🗓️ Plan de 21 Días del Granero</b><small>Una acción práctica por día</small></div><span class="v">US$ 12</span></div>
       <div class="item"><div><span class="tag">BONO 1</span><b>📜 30 Versículos de Provisión</b><small>Fondos para el celular, uno para cada día del mes</small></div><span class="v">US$ 9</span></div>
@@ -298,13 +352,13 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
       <div class="price">
         <div class="unlock" id="unlockBadge" hidden>🔓 PRECIO DESBLOQUEADO EN TU DIAGNÓSTICO</div>
         <div class="from">Valor total: <s class="js-anchor">US$ 67</s><span class="js-loc loc-anchor" hidden> (≈ <s class="js-loc-anchor"></s>)</span></div>
-        <div class="from" id="regularLine">Precio regular: <s class="js-regular">US$ 14,90</s></div>
-        <div class="now js-price">US$ 9,90</div>
+        <div class="from" id="regularLine">Precio regular: <s class="js-regular">US$ 19,97</s></div>
+        <div class="now js-price">US$ 9,97</div>
         <div class="local js-loc" hidden><span class="js-loc-flag"></span> En <span class="js-loc-country"></span> eso es solo<br><b>≈ <span class="js-loc-price"></span></b></div>
         <div class="perday js-loc" hidden>Menos de <b>≈ <span class="js-loc-day"></span></b> por cada día del Plan de 21 Días</div>
         <div class="note">Pago único · Tarjeta, PayPal y medios de pago locales de tu país</div>
       </div>
-      <a class="cta js-checkout" href="#">SÍ, QUIERO MI ACCESO AHORA<small>Acceso inmediato por correo electrónico</small></a>
+      <a class="cta js-checkout" href="#">SÍ, QUIERO LA APP Y LA GUÍA<small>Acceso por correo apenas se confirme el pago</small></a>
       <ul class="paytips">
         <li class="paycash">💵 <b>¿Tu tarjeta fue rechazada?</b> Es normal en compras internacionales. Vuelve a intentar y elige pagar <span class="js-pay">en efectivo o por transferencia</span>. El acceso llega a tu correo apenas se confirme el pago.</li>
         <li>🧾 El precio puede incluir impuestos de tu país. Verás el total exacto en tu moneda antes de pagar.</li>
@@ -320,7 +374,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
   <div class="wrap guar">
     <div class="seal"><div><b>7</b><span>DÍAS DE<br>GARANTÍA</span></div></div>
     <h2>Riesgo cero para ti</h2>
-    <p class="lead">Lee la guía, aplica los primeros pilares y, si en 7 días sientes que no es para ti, pides el reembolso con un solo correo y te devolvemos el 100% de tu dinero. Sin preguntas. La garantía la respalda Hotmart.</p>
+    <p class="lead">Usa la app, haz tu diagnóstico, sigue los primeros días del plan y, si en 7 días sientes que no es para ti, pides el reembolso con un solo correo y te devolvemos el 100% de tu dinero. Sin preguntas. La garantía la respalda Hotmart.</p>
   </div>
 </section>
 
@@ -339,9 +393,12 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 <section>
   <div class="wrap">
     <h2>Preguntas frecuentes</h2>
-    <details><summary>¿Cómo recibo el material?</summary><p>Apenas se apruebe tu pago, recibes un correo de Hotmart con tu acceso. Puedes leerlo en el celular, la tableta o la computadora.</p></details>
+    <details><summary>¿Cómo recibo la app?</summary><p>Apenas se apruebe tu pago, Hotmart te envía un correo con tu acceso a la app, la guía y los bonos. Abres el enlace, creas tu cuenta y empiezas.</p></details>
+    <details><summary>¿Tengo que descargarla de una tienda?</summary><p>No. Se abre en el navegador de tu celular o computadora. Si quieres, puedes agregarla a la pantalla de inicio como cualquier otra app.</p></details>
+    <details><summary>¿La app se conecta a mi banco?</summary><p>No. Nunca te pide claves ni datos bancarios. Tú anotas tus gastos y ella hace las cuentas.</p></details>
+    <details><summary>¿Me garantiza ganar dinero?</summary><p>No, y desconfía de quien lo haga. Te da ideas, pasos y herramientas. El resultado depende de tu zona, tu tiempo y tu constancia.</p></details>
     <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. El pago se muestra en tu moneda local y acepta tarjeta, PayPal y, según el país, medios de pago en efectivo o transferencia.</p></details>
-    <details><summary>¿Es un pago único o una suscripción?</summary><p>Es un pago único de <span class="js-price">US$ 9,90</span> (convertido a tu moneda<span class="js-loc" hidden>: unos <span class="js-loc-price"></span> en <span class="js-loc-country"></span></span>). No hay cobros mensuales.</p></details>
+    <details><summary>¿Es un pago único o una suscripción?</summary><p>Es un pago único de <span class="js-price">US$ 9,97</span> (convertido a tu moneda<span class="js-loc" hidden>: unos <span class="js-loc-price"></span> en <span class="js-loc-country"></span></span>). No hay cobros mensuales.</p></details>
     <details><summary>¿Necesito saber de finanzas?</summary><p>No. Está escrito en un lenguaje sencillo, para cualquier persona, sin importar cuánto gane hoy.</p></details>
     <details><summary>¿Es de alguna denominación específica?</summary><p>No. Se basa directamente en las Escrituras y sirve para cristianos de cualquier iglesia.</p></details>
     <details><summary>¿Y si no me gusta?</summary><p>Tienes 7 días de garantía incondicional. Pides el reembolso y te devolvemos el 100%.</p></details>
@@ -352,8 +409,8 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 <section class="final">
   <div class="wrap">
     <h2>Salomón pidió sabiduría. Hoy tú puedes tenerla en tus manos.</h2>
-    <p class="lead" style="color:#d9cba8">Dentro de 21 días puedes seguir igual que hoy… o puedes tener un plan, una reserva y paz en tus finanzas.</p>
-    <a class="cta js-checkout" href="#">QUIERO EMPEZAR HOY POR <span class="js-price">US$ 9,90</span><small><span class="js-loc" hidden>≈ <span class="js-loc-price"></span> · </span>Acceso inmediato · Garantía de 7 días</small></a>
+    <p class="lead" style="color:#d9cba8">Dentro de 21 días puedes seguir igual que hoy… o puedes saber adónde va tu dinero y tener un plan para lo que sigue.</p>
+    <a class="cta js-checkout" href="#">QUIERO EMPEZAR HOY POR <span class="js-price">US$ 9,97</span><small><span class="js-loc" hidden>≈ <span class="js-loc-price"></span> · </span>Acceso inmediato · Garantía de 7 días</small></a>
   </div>
 </section>
 
@@ -364,7 +421,7 @@ footer{background:#000;color:#8b8068;font-size:.75rem;text-align:center;padding:
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p"><s class="js-anchor">US$ 67</s><span class="js-price">US$ 9,90</span><small class="js-loc" hidden>≈ <span class="js-loc-price"></span></small></div>
+  <div class="p"><s class="js-anchor">US$ 67</s><span class="js-price">US$ 9,97</span><small class="js-loc" hidden>≈ <span class="js-loc-price"></span></small></div>
   <a class="js-checkout" href="#">QUIERO MI ACCESO</a>
 </div>
 
