@@ -117,9 +117,9 @@
     entrar: async function(e, c){ usuario = await modo.entrar(e, c); return usuario; },
     recuperar: function(e){ return modo.recuperar(e); },
     nuevaClave: function(c){ return modo.nuevaClave(c); },
-    // módulos comprados: ['granero','oracion','paz']. Sem internet, vale a última resposta.
+    // módulos comprados: ['granero','oracion','paz','biblia']. Sem internet, vale a última resposta.
     accesos: async function(){
-      if (!NUBE) return cfg.MODULOS || ['granero','oracion','paz'];
+      if (!NUBE) return cfg.MODULOS || ['granero','oracion','paz','biblia'];
       var k = 'granero_acceso_' + usuario.id;
       try { var l = await pedir(sb.rpc('mis_accesos')); poner(k, l || []); return l || []; }
       catch(e){ var copia = leer(k, null); if (copia) return copia; throw e; }

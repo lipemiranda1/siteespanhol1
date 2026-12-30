@@ -1,14 +1,17 @@
--- Rode UMA vez em Supabase > SQL Editor, depois de app/schema.sql.
+-- Rode em Supabase > SQL Editor, depois de app/schema.sql. Pode rodar de novo quando houver módulo novo.
 -- Guarda quem comprou o quê. O navegador nunca lê esta tabela: só pergunta "o que EU tenho?".
 create table if not exists public.compras (
   transaccion text primary key,
   email       text not null check (email = lower(email)),
-  modulo      text not null check (modulo in ('granero','oracion','paz')),
+  modulo      text not null check (modulo in ('granero','oracion','paz','biblia')),
   activa      boolean not null,
   evento      text not null,
   evento_en   timestamptz not null,
   creada_en   timestamptz not null default now()
 );
+-- tabela já criada antes: aceita o módulo novo
+alter table public.compras drop constraint if exists compras_modulo_check;
+alter table public.compras add constraint compras_modulo_check check (modulo in ('granero','oracion','paz','biblia'));
 create index if not exists compras_email on public.compras (email);
 
 alter table public.compras enable row level security;

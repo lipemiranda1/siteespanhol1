@@ -41,7 +41,7 @@
   function guardar(){ if (!A.guardar(E)) decir('No se pudo guardar. Libera espacio en tu navegador.'); }
 
   function nuevo(nombre){
-    return {v:1, nombre:nombre || '', pais:'', moneda:'', diag:[], raiz:0, talento:null, hechos:{}, tx:[], limites:{}, deudas:[], meta:null, ideas:{}, orar:{dias:{}, pedidos:[]}, paz:{dias:{}, cargas:[], animo:{}}, creado:hoyISO()};
+    return {v:1, nombre:nombre || '', pais:'', moneda:'', diag:[], raiz:0, talento:null, hechos:{}, tx:[], limites:{}, deudas:[], meta:null, ideas:{}, orar:{dias:{}, pedidos:[]}, paz:{dias:{}, cargas:[], animo:{}}, biblia:null, comp:[], creado:hoyISO()};
   }
 
   /* ---------- cálculos ---------- */
@@ -204,12 +204,13 @@
     }
     h += '</section>' + tarjetaGranero();
 
-    h += '<section class="caja"><h2>Para tu espíritu</h2><ul class="lista">' + ['oracion','paz'].map(function(k){ var i = M.INFO[k]; return '<li><button class="item" data-a="ir" data-v="' + k + '"><span class="ic">' + i.e + '</span><span class="tx"><b>' + i.t + '</b><span class="suave chico">' + i.s + '</span></span>' + (tiene(k) ? '' : '<span class="sello">Agregar</span>') + '</button></li>'; }).join('') + '</ul></section>';
+    h += '<section class="caja"><h2>Para tu espíritu</h2><ul class="lista">' + ['oracion','paz','biblia'].filter(function(k){ return tiene(k) || M.INFO[k].pago; }).map(function(k){ var i = M.INFO[k]; return '<li><button class="item" data-a="ir" data-v="' + k + '"><span class="ic">' + i.e + '</span><span class="tx"><b>' + i.t + '</b><span class="suave chico">' + i.s + '</span></span>' + (tiene(k) ? '' : '<span class="sello">Agregar</span>') + '</button></li>'; }).join('') + '</ul></section>';
 
     var act = C.IDEAS.find(function(i){ var e = E.ideas[i.id], c = e ? Object.keys(e).length : 0; return c && c < i.pasos.length; });
     if (act) { var hechosI = Object.keys(E.ideas[act.id]).length;
       h += '<section class="caja"><h2>' + act.e + ' ' + nombreIdea(act) + '</h2><p>Siguiente paso: ' + act.pasos[act.pasos.findIndex(function(_, k){ return !E.ideas[act.id][k]; })] + '</p>' + barra(hechosI, act.pasos.length, 'ok') + '<button class="link" data-a="ir" data-v="idea/' + act.id + '">Continuar</button></section>';
     } else if (!E.talento) h += '<section class="caja"><h2>¿Qué puedes vender u ofrecer?</h2><p class="suave">Cuatro preguntas y te mostramos las ideas que mejor van contigo.</p><button class="btn sec" data-a="talentos">Hacer el test de talentos</button></section>';
+    h += compartir();
     return ['Hola' + (E.nombre ? ', ' + esc(E.nombre) : ''), h];
   };
   function tarjetaGranero(){
@@ -371,8 +372,19 @@
       '<button class="btn sec" data-a="exportar">Descargar mis movimientos</button><button class="btn sec" data-a="salir">Cerrar sesión</button><button class="btn rojo" data-a="borrar">Borrar todos mis datos</button>'];
   };
 
-  /* ---------- módulos à parte (oração e paz) ---------- */
-  var MOD = M.crear({E:function(){ return E; }, esc:esc, id:id, hoy:hoyISO, fecha:fecha, hoja:abrirHoja, listo:listo, guardar:guardar, pintar:function(){ pintar(); }, ir:function(r){ ir(r); }, decir:decir, confirmar:confirmar, exigir:function(ok, m){ exigir(ok, m); }});
+  /* ---------- convite: 3 pessoas ---------- */
+  function compartir(donde){
+    var n = (E.comp || []).length, url = 'https://lossecretosdesalomon.netlify.app/quiz.html?utm_source=app&utm_medium=compartir&utm_campaign=' + (donde || 'granero');
+    var t = donde === 'biblia' ? 'Estoy leyendo la Biblia en 1 año, unos minutos al día. Me gustaría que avancemos juntos. La leo en la app El Granero de Salomón: ' + url
+      : 'Estoy ordenando mi dinero con la app El Granero de Salomón y me acordé de ti. Me gustaría que avancemos juntos. Mira de qué trata: ' + url;
+    return '<section class="caja invita"><h2>Comparte con 3 personas</h2><p>Piensa en tres personas que quieres ver avanzar a tu lado.</p><p class="verso">“Hay quienes reparten, y les es añadido más.”</p><p class="suave">Proverbios 11:24</p>' +
+      '<div class="tres" role="img" aria-label="' + Math.min(n, 3) + ' de 3 personas">' + [0,1,2].map(function(i){ return '<i' + (i < n ? ' class="si"' : '') + '>' + (i < n ? '✓' : i + 1) + '</i>'; }).join('') + '</div>' +
+      (n >= 3 ? '<p class="nota">Ya compartiste con 3 personas. Pregúntales esta semana cómo van.</p>' : '') +
+      '<a class="btn' + (n >= 3 ? ' sec' : '') + '" target="_blank" rel="noopener" data-a="compartido" href="https://wa.me/?text=' + encodeURIComponent(t) + '">' + (n >= 3 ? 'Compartir con alguien más' : 'Compartir por WhatsApp') + '</a></section>';
+  }
+
+  /* ---------- módulos à parte (oração, paz e Bíblia) ---------- */
+  var MOD = M.crear({E:function(){ return E; }, esc:esc, id:id, hoy:hoyISO, fecha:fecha, hoja:abrirHoja, listo:listo, guardar:guardar, pintar:function(){ pintar(); }, ir:function(r){ ir(r); }, decir:decir, confirmar:confirmar, exigir:function(ok, m){ exigir(ok, m); }, compartir:compartir});
   Object.assign(V, MOD.V);
   function candado(k){
     var i = M.INFO[k], url = i.pago + '?checkoutMode=10&src=app&email=' + encodeURIComponent(U.email);
@@ -440,6 +452,7 @@
   /* ---------- ações ---------- */
   var ACC = {
     puerta:function(v){ puerta(v); }, responder:responder,
+    compartido:function(){ E.comp = (E.comp || []).concat(hoyISO()); guardar(); setTimeout(pintar, 400); },   // conta o toque; o WhatsApp não avisa se a pessoa enviou
     revisar:async function(_, b){ b.disabled = true; var antes = acc.length; try { await abrir(); decir(acc.length > antes ? '¡Listo! Tu acceso está activo.' : 'Aún no aparece. Espera unos minutos y prueba otra vez.'); } catch(e){ decir(e.claro ? e.message : 'Intenta de nuevo en un momento.'); } b.disabled = false; },
     verClave:function(_, b){ var i = b.previousElementSibling, ver = i.type === 'password'; i.type = ver ? 'text' : 'password'; b.textContent = ver ? 'Ocultar' : 'Mostrar'; },
     testAtras:function(){ test.i--; pintarTest(); }, testSalir:function(){ test = null; pintar(); },

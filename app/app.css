@@ -8,7 +8,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{font:400 17px/1.5 Inter,system-ui,sans-serif;background:var(--perg);color:var(--tinta)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 a{color:var(--oro3)}
 :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
@@ -122,6 +122,8 @@ ul.pt{padding-left:20px}ul.pt li+li{margin-top:6px}
 /* oração e paz */
 [data-mod=oracion]{--noche:#131c3d;--oro3:#2f4a8c;--verde:#2f4a8c;--perg:#f3f5fc;--linea:#d5dcf0;--suave:#4d587a}
 [data-mod=paz]{--noche:#0f3a35;--oro3:#1b6a5c;--verde:#1b6a5c;--perg:#effaf7;--linea:#cbe5de;--suave:#46655f}
+[data-mod=biblia]{--noche:#3b1622;--oro3:#7d2f45;--verde:#7d2f45;--verde2:#f6e3e8;--perg:#fdf7f5;--linea:#ecd8d8;--suave:#735258}
+[data-mod=biblia] .hoy .suave{color:#e6c5cc}
 [data-mod=oracion] .hoy .suave{color:#c3cef0}[data-mod=paz] .hoy .suave{color:#b9ddd4}
 body[data-mod]{background:var(--perg)}
 [data-mod] .tabs{background:var(--linea)}[data-mod] .nota{background:var(--linea)}
@@ -169,6 +171,24 @@ label.c{display:grid;gap:6px;font-weight:600;font-size:.95rem}
 .foco h1{font-size:1.45rem}
 .medidas{display:grid;gap:12px}
 .medidas>div>.fila{font-size:.95rem;margin-bottom:4px}
+
+/* convite e Bíblia */
+.tres{display:flex;gap:12px}.tres i{width:44px;height:44px;border-radius:50%;border:2px dashed var(--oro);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--suave)}
+.tres i.si{border:0;background:var(--verde);color:#fff}
+.marca{width:26px;height:26px;border-radius:50%;border:2px solid var(--suave);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.marca.si{background:var(--verde);border-color:var(--verde);color:#fff}
+.semana7{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;text-align:center}
+.semana7 i{width:32px;height:32px;border-radius:50%;background:var(--linea);display:grid;place-items:center;font-style:normal;font-weight:800;margin:auto}.semana7 i.si{background:var(--verde);color:#fff}
+.semana7 small{font-size:.75rem;color:var(--suave)}
+details.caja summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.caps button{min-height:48px;border:1.5px solid var(--linea);border-radius:10px;font-weight:600}.caps button.si{background:var(--verde);border-color:var(--verde);color:#fff}
+.barral{display:grid;grid-template-columns:1fr 64px;gap:10px;position:sticky;top:0;padding:8px 0;background:var(--perg);z-index:2}
+.texto{font:400 1.15rem/1.65 Georgia,serif}.texto.l0{font-size:1rem}.texto.l2{font-size:1.4rem}
+.vs{display:block;width:100%;text-align:left;padding:4px 8px;margin:0 -8px;border-radius:8px;box-sizing:content-box;overflow-wrap:anywhere}
+.vs sup{font:700 .62em/1 Inter,sans-serif;color:var(--oro3)}
+.vs.g{background:#fbe9b8}.vs.oye{background:var(--verde2);box-shadow:inset 3px 0 0 var(--verde)}
+.ops button[aria-pressed=true]{border-color:var(--verde);background:var(--verde2)}
 
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:600px;max-height:92vh;border-radius:20px 20px 0 0;background:var(--perg);color:var(--tinta);overflow:auto}
 dialog::backdrop{background:#1c150a99}
