@@ -119,6 +119,28 @@ ul.pt{padding-left:20px}ul.pt li+li{margin-top:6px}
 .grupo[open] summary::after{content:"–"}
 .grupo summary span{font-size:1.5rem}
 
+/* oração e paz */
+[data-mod=oracion]{--noche:#131c3d;--oro3:#2f4a8c;--verde:#2f4a8c;--perg:#f3f5fc;--linea:#d5dcf0;--suave:#4d587a}
+[data-mod=paz]{--noche:#0f3a35;--oro3:#1b6a5c;--verde:#1b6a5c;--perg:#effaf7;--linea:#cbe5de;--suave:#46655f}
+[data-mod=oracion] .hoy .suave{color:#c3cef0}[data-mod=paz] .hoy .suave{color:#b9ddd4}
+body[data-mod]{background:var(--perg)}
+[data-mod] .tabs{background:var(--linea)}[data-mod] .nota{background:var(--linea)}
+.dias.siete{grid-template-columns:repeat(7,1fr)}
+.caja .dias i{background:var(--linea)}.caja .dias i.si{background:var(--verde)}
+.guia{padding-left:24px;display:grid;gap:14px}.guia li::marker{font-weight:800;color:var(--oro3)}.guia li{padding-left:6px}
+.nota-d{padding:12px 0;overflow-wrap:anywhere}.nota-d>*+*{margin-top:6px}.nota-d p:first-child{white-space:pre-line}
+textarea.in{resize:vertical;line-height:1.45}
+.elige{border:0;display:grid;gap:8px}.elige legend{font-weight:600;font-size:.95rem;margin-bottom:6px}
+.elige label{display:flex;gap:12px;align-items:center;min-height:50px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;padding:8px 14px}
+.elige input{width:22px;height:22px;accent-color:var(--verde);flex:none}
+.calma{text-align:center}
+.resp{width:150px;height:150px;margin:26px auto!important;border-radius:50%;background:#ffffff1f;border:2px solid #9fe0cf;display:grid;place-items:center;font-weight:800;font-size:1.15rem;transition:transform var(--t,1s) ease-in-out}
+.resp.sube{transform:scale(1.25)}
+.animo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.animo button{font-size:1.7rem;min-height:56px;border-radius:12px;border:1.5px solid var(--linea);background:#fff}
+.animo button[aria-pressed=true]{border-color:var(--verde);background:var(--linea)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.semana span{display:block;font-size:1.2rem}.semana small{font-size:.72rem;color:var(--suave)}
+
 /* formulários */
 form{display:grid;gap:14px}
 label.c{display:grid;gap:6px;font-weight:600;font-size:.95rem}

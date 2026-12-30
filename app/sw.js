@@ -1,6 +1,6 @@
 /* Rede primeiro (sempre a versão nova); sem internet, usa a cópia guardada. */
-var CACHE = 'granero-v3';
-var ARCHIVOS = ['./index.html','./app.css','./app.js','./almacen.js','./contenido.js','./videos.js','./config.js','./manifest.webmanifest','./icono-192.png'];
+var CACHE = 'granero-v4';
+var ARCHIVOS = ['./index.html','./app.css','./app.js','./almacen.js','./contenido.js','./videos.js','./modulos.js','./config.js','./manifest.webmanifest','./icono-192.png'];
 self.addEventListener('install', function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ARCHIVOS); })); self.skipWaiting(); });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf('granero-') === 0 && k !== CACHE; }).map(function(k){ return caches.delete(k); })); }));

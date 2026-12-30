@@ -1,9 +1,9 @@
 (function(){
   'use strict';
-  var C = window.CONTENIDO, A = window.Almacen;
+  var C = window.CONTENIDO, A = window.Almacen, M = window.MODULOS;
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var raiz = $('#raiz'), hoja = $('#hoja'), aviso = $('#aviso');
-  var U = null, E = null;                      // usuário e estado
+  var U = null, E = null, acc = [];            // usuário, estado e módulos comprados
   var ruta = 'hoy', arg = '', mesVer = hoyISO().slice(0,7);
   var test = null, form = null, instalar = null;
 
@@ -41,7 +41,7 @@
   function guardar(){ if (!A.guardar(E)) decir('No se pudo guardar. Libera espacio en tu navegador.'); }
 
   function nuevo(nombre){
-    return {v:1, nombre:nombre || '', pais:'', moneda:'', diag:[], raiz:0, talento:null, hechos:{}, tx:[], limites:{}, deudas:[], meta:null, ideas:{}, creado:hoyISO()};
+    return {v:1, nombre:nombre || '', pais:'', moneda:'', diag:[], raiz:0, talento:null, hechos:{}, tx:[], limites:{}, deudas:[], meta:null, ideas:{}, orar:{dias:{}, pedidos:[]}, paz:{dias:{}, cargas:[], animo:{}}, creado:hoyISO()};
   }
 
   /* ---------- cálculos ---------- */
@@ -93,7 +93,9 @@
   }
 
   /* ---------- entrada ---------- */
+  function tema(m){ if (m) document.body.dataset.mod = m; else delete document.body.dataset.mod; }
   function puerta(modo, msg){
+    tema('');
     document.title = 'El Granero de Salomón';
     var t = {
       crear:['Empieza a llenar tu granero','Ordena tu dinero, encuentra la raíz de la escasez y da un paso cada día.'],
@@ -110,6 +112,7 @@
     var boton = {crear:'Crear mi cuenta', entrar:'Entrar', recuperar:'Enviarme el enlace', nueva:'Guardar contraseña'}[modo];
     raiz.innerHTML = '<div class="puerta"><div><img class="logo" src="icono.svg" alt=""><div><h1>' + t[0] + '</h1><p style="margin-top:8px">' + t[1] + '</p></div><div class="panel">' +
       (modo === 'crear' || modo === 'entrar' ? '<div class="tabs"><button data-a="puerta" data-v="crear" aria-pressed="' + (modo === 'crear') + '">Crear cuenta</button><button data-a="puerta" data-v="entrar" aria-pressed="' + (modo === 'entrar') + '">Ya tengo cuenta</button></div>' : '') +
+      (modo === 'crear' && A.NUBE && !msg ? '<p class="nota">Usa <b>el mismo correo de tu compra</b> en Hotmart.</p>' : '') +
       (msg ? '<p class="nota" role="status">' + esc(msg) + '</p>' : '') +
       '<form data-f="' + modo + '" novalidate>' + campos + '<p class="err" role="alert"></p><button class="btn">' + boton + '</button></form>' +
       (modo === 'entrar' && A.NUBE ? '<button class="link" data-a="puerta" data-v="recuperar">Olvidé mi contraseña</button>' : '') +
@@ -118,17 +121,31 @@
     scrollTo(0,0);
   }
 
+  function tiene(m){ return acc.indexOf(m) >= 0; }
   async function abrir(){
+    acc = await A.accesos();
+    if (!acc.length) return sinCompra();
     var d = await A.cargar();
     E = Object.assign(nuevo(U.nombre), d || {});
-    if (!E.pais) return bienvenida();
-    if (!E.diag.length) return empezarTest('diag');
+    var m = M.RUTAS[location.hash.slice(1).split('/')[0]];
+    if (tiene('granero') && !(m && tiene(m))) {        // o link direto de um módulo comprado não passa pelo diagnóstico
+      if (!E.pais) return bienvenida();
+      if (!E.diag.length) return empezarTest('diag');
+    }
     leerRuta(); pintar();
+  }
+  function sinCompra(){
+    tema('');
+    raiz.innerHTML = '<div class="foco"><h1 tabindex="-1">Todavía no encontramos tu compra</h1><p>Buscamos con este correo:</p><p class="nota" style="overflow-wrap:anywhere"><b>' + esc(U.email) + '</b></p>' +
+      '<section class="caja"><h2>Qué revisar</h2><ul class="pt"><li><b>¿Compraste con otro correo?</b> Cierra sesión y entra con el mismo correo que usaste en Hotmart.</li><li><b>¿Acabas de pagar?</b> Con tarjeta tarda unos minutos. En efectivo o por transferencia puede tardar más, hasta que el pago se confirme.</li></ul></section>' +
+      '<button class="btn" data-a="revisar">Ya compré, revisar de nuevo</button><button class="btn sec" data-a="salir">Usar otro correo</button><p class="suave chico">Si ya pasó un día, contáctanos desde tu compra en Hotmart.</p></div>';
+    scrollTo(0,0);
   }
   function selPais(v){
     return '<select class="in" name="pais">' + Object.keys(C.PAISES).map(function(k){ return '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + C.PAISES[k][0] + ' (' + C.PAISES[k][1] + ')</option>'; }).join('') + '</select>';
   }
   function bienvenida(){
+    tema('');
     raiz.innerHTML = '<div class="foco"><h1>Hola' + (E.nombre ? ', ' + esc(E.nombre) : '') + '. ¿Desde qué país nos acompañas?</h1><p class="suave">Así te mostramos tu moneda y las ideas con el nombre que se usa en tu país.</p>' +
       '<form data-f="pais"><label class="c">País' + selPais(paisProbable()) + '</label><button class="btn">Continuar</button></form></div>';
   }
@@ -136,6 +153,7 @@
   /* ---------- diagnósticos ---------- */
   function empezarTest(tipo){ test = {tipo:tipo, i:0, r:[]}; pintarTest(); }
   function pintarTest(){
+    tema('');
     var diag = test.tipo === 'diag', total = diag ? C.DIAGNOSTICO.length + 1 : C.TALENTOS.length, q, ops;
     if (diag && test.i < C.DIAGNOSTICO.length) { q = C.DIAGNOSTICO[test.i].q; ops = C.DIAGNOSTICO[test.i].o.map(function(o, k){ return [k, '', o]; }); }
     else { var f = diag ? C.PAZ : C.TALENTOS[test.i]; q = f.q; ops = f.o; }
@@ -185,6 +203,8 @@
         '</p><button class="link" data-a="ir" data-v="dinero">Ver mis gastos</button>';
     }
     h += '</section>' + tarjetaGranero();
+
+    h += '<section class="caja"><h2>Para tu espíritu</h2><ul class="lista">' + ['oracion','paz'].map(function(k){ var i = M.INFO[k]; return '<li><button class="item" data-a="ir" data-v="' + k + '"><span class="ic">' + i.e + '</span><span class="tx"><b>' + i.t + '</b><span class="suave chico">' + i.s + '</span></span>' + (tiene(k) ? '' : '<span class="sello">Agregar</span>') + '</button></li>'; }).join('') + '</ul></section>';
 
     var act = C.IDEAS.find(function(i){ var e = E.ideas[i.id], c = e ? Object.keys(e).length : 0; return c && c < i.pasos.length; });
     if (act) { var hechosI = Object.keys(E.ideas[act.id]).length;
@@ -351,12 +371,25 @@
       '<button class="btn sec" data-a="exportar">Descargar mis movimientos</button><button class="btn sec" data-a="salir">Cerrar sesión</button><button class="btn rojo" data-a="borrar">Borrar todos mis datos</button>'];
   };
 
+  /* ---------- módulos à parte (oração e paz) ---------- */
+  var MOD = M.crear({E:function(){ return E; }, esc:esc, id:id, hoy:hoyISO, fecha:fecha, hoja:abrirHoja, listo:listo, guardar:guardar, pintar:function(){ pintar(); }, ir:function(r){ ir(r); }, decir:decir, confirmar:confirmar, exigir:function(ok, m){ exigir(ok, m); }});
+  Object.assign(V, MOD.V);
+  function candado(k){
+    var i = M.INFO[k], url = i.pago + '?checkoutMode=10&src=app&email=' + encodeURIComponent(U.email);
+    return [i.t, '<section class="hoy"><p style="font-size:2.4rem;line-height:1">' + i.e + '</p><h2>' + i.t + '</h2><p>' + i.s + '.</p></section><section class="caja"><h2>Qué incluye</h2><ul class="pt">' + i.d.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></section>' +
+      '<a class="btn" target="_blank" rel="noopener" href="' + esc(url) + '">Ver precio y agregar</a><button class="btn sec" data-a="revisar">Ya lo compré</button><p class="suave chico">Compra con este mismo correo (' + esc(U.email) + ') para que se active en tu cuenta.</p>', k, 'hoy'];
+  }
+
   /* ---------- pintar e navegar ---------- */
   function pintar(){
-    var v = V[ruta](arg), sec = v[2] || ({deudas:'dinero', granero:'dinero'}[ruta] || ruta), volver = v.length > 3 ? v[3] : v[2] || (ruta === 'perfil' ? 'hoy' : '');
+    var m = M.RUTAS[ruta], solo = !tiene('granero');
+    if (solo && !m && ruta !== 'perfil') { ruta = acc[0]; arg = ''; m = ruta; }
+    var v = m && !tiene(m) ? candado(m) : V[ruta](arg), sec = v[2] || ({deudas:'dinero', granero:'dinero'}[ruta] || ruta), volver = v.length > 3 ? v[3] : v[2] || (ruta === 'perfil' ? 'hoy' : '');
     var nav = function(k, t){ return '<button data-a="ir" data-v="' + k + '"' + (sec === k ? ' aria-current="page"' : '') + '>' + ico(k) + t + '</button>'; };
+    if (solo) volver = ruta === 'perfil' ? acc[0] : v[3] === 'hoy' ? '' : v[3];
+    tema(m || '');
     raiz.innerHTML = '<header class="cab"><div>' + (volver ? '<button class="volver" data-a="ir" data-v="' + volver + '" aria-label="Volver">‹</button>' : '') + '<h1>' + v[0] + '</h1>' + (ruta === 'perfil' ? '' : '<button class="perfil" data-a="ir" data-v="perfil" aria-label="Mi cuenta">' + esc((E.nombre || U.email).charAt(0).toUpperCase()) + '</button>') + '</div></header><main>' + v[1] + '</main>' +
-      '<nav class="nav" aria-label="Principal"><div>' + nav('hoy','Hoy') + nav('dinero','Dinero') + '<button class="mas" data-a="nuevo" aria-label="Anotar un gasto o ingreso">' + ico('mas') + '</button>' + nav('plan','Plan') + nav('ideas','Ideas') + '</div></nav>';
+      (solo ? '' : '<nav class="nav" aria-label="Principal"><div>' + nav('hoy','Hoy') + nav('dinero','Dinero') + '<button class="mas" data-a="nuevo" aria-label="Anotar un gasto o ingreso">' + ico('mas') + '</button>' + nav('plan','Plan') + nav('ideas','Ideas') + '</div></nav>');
   }
   function leerRuta(){
     var p = location.hash.slice(1).split('/');
@@ -364,7 +397,9 @@
   }
   function ir(r){ if (location.hash === '#' + r) { leerRuta(); pintar(); scrollTo(0,0); } else location.hash = r; }
   window.addEventListener('hashchange', function(){
-    if (!E || !E.pais || !E.diag.length) return;
+    if (!E) return;
+    leerRuta(); var m = M.RUTAS[ruta];
+    if (tiene('granero') && !(m && tiene(m)) && ruta !== 'perfil') { if (!E.pais) return bienvenida(); if (!E.diag.length) return empezarTest('diag'); }
     test = null; if (hoja.open) hoja.close();
     leerRuta(); pintar(); scrollTo(0,0);
   });
@@ -405,6 +440,7 @@
   /* ---------- ações ---------- */
   var ACC = {
     puerta:function(v){ puerta(v); }, responder:responder,
+    revisar:async function(_, b){ b.disabled = true; var antes = acc.length; try { await abrir(); decir(acc.length > antes ? '¡Listo! Tu acceso está activo.' : 'Aún no aparece. Espera unos minutos y prueba otra vez.'); } catch(e){ decir(e.claro ? e.message : 'Intenta de nuevo en un momento.'); } b.disabled = false; },
     verClave:function(_, b){ var i = b.previousElementSibling, ver = i.type === 'password'; i.type = ver ? 'text' : 'password'; b.textContent = ver ? 'Ocultar' : 'Mostrar'; },
     testAtras:function(){ test.i--; pintarTest(); }, testSalir:function(){ test = null; pintar(); },
     diag:function(){ empezarTest('diag'); }, talentos:function(){ empezarTest('talentos'); },
@@ -431,10 +467,11 @@
       var csv = '\ufeffFecha;Tipo;Categoría;Nota;Monto;Moneda\r\n' + E.tx.slice().sort(function(a, b){ return a.f.localeCompare(b.f); }).map(function(x){ return [x.f, x.t, q((C.GASTOS[x.c] || C.INGRESOS[x.c] || ['','Granero'])[1]), q(x.n || ''), String(x.m).replace('.', ','), E.moneda].join(';'); }).join('\r\n');
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'mi-granero-' + hoyISO() + '.csv'; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
     },
-    salir:async function(){ try { await A.salir(); } catch(e){ return decir(e.message); } U = E = null; history.replaceState(null, '', location.pathname); puerta('entrar'); },
+    salir:async function(){ try { await A.salir(); } catch(e){ return decir(e.message); } U = E = null; acc = []; history.replaceState(null, '', location.pathname); puerta('entrar'); },
     borrar:function(){ confirmar('¿Borrar todos tus datos?', 'Se borran tus gastos, deudas, metas, diagnósticos y avance. Tu cuenta sigue activa. No se puede deshacer.', 'Sí, borrar todo', function(){ var n = E.nombre; E = nuevo(n); guardar(); history.replaceState(null, '', location.pathname); bienvenida(); }); },
     confirmado:function(){ var f = form.accion; hoja.close(); f(); }
   };
+  Object.assign(ACC, MOD.ACC);
   document.addEventListener('click', function(e){
     if (e.target === hoja) return hoja.close();
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
@@ -496,6 +533,7 @@
     limites:function(f){ E.limites = {}; Object.keys(C.GASTOS).forEach(function(c){ var v = numero(f.elements[c].value); if (v) E.limites[c] = v; }); listo('Límites guardados'); },
     meta:function(f){ var n = f.n.value.trim(), m = numero(f.m.value); exigir(n, 'Ponle un nombre a tu meta.'); exigir(m > 0, 'Escribe cuánto quieres juntar.'); E.meta = {n:n, m:m}; listo('Meta guardada'); }
   };
+  Object.assign(ENV, MOD.ENV);
   document.addEventListener('submit', async function(e){
     var f = e.target; e.preventDefault();
     var b = $('.btn', f), er = $('.err', f); if (er) er.textContent = ''; if (b) b.disabled = true;

@@ -117,9 +117,17 @@
     entrar: async function(e, c){ usuario = await modo.entrar(e, c); return usuario; },
     recuperar: function(e){ return modo.recuperar(e); },
     nuevaClave: function(c){ return modo.nuevaClave(c); },
+    // módulos comprados: ['granero','oracion','paz']. Sem internet, vale a última resposta.
+    accesos: async function(){
+      if (!NUBE) return cfg.MODULOS || ['granero','oracion','paz'];
+      var k = 'granero_acceso_' + usuario.id;
+      try { var l = await pedir(sb.rpc('mis_accesos')); poner(k, l || []); return l || []; }
+      catch(e){ var copia = leer(k, null); if (copia) return copia; throw e; }
+    },
     salir: async function(){
       if (!await subir()) throw falla('Hay cambios sin guardar en la nube. Conéctate a internet antes de salir.');
       await modo.salir();
+      quitar('granero_acceso_' + usuario.id);
       if (NUBE) quitar(kDatos());        // não deixa dados financeiros no aparelho
       usuario = null;
     },
