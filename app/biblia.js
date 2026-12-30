@@ -91,7 +91,7 @@
   }
 
   M.BIBLIA = {LIBROS:LIBROS, GUIA:GUIA, PLANES:PLANES, titulo:titulo};
-  M.INFO.biblia = {e:'📖', t:'La Biblia en 1 Año', s:'Tu lectura de cada día, con audio y una guía de los 66 libros', pago:'',
+  M.INFO.biblia = {e:'📖', t:'La Biblia en 1 Año', s:'Tu lectura de cada día, con audio y una guía de los 66 libros', pago:'https://pay.hotmart.com/Y109310053K',
     d:['Un plan de 365 días: unos 11 minutos de lectura al día','La Biblia completa dentro de la app, para leer o escuchar','Una guía sencilla de los 66 libros, para entender lo que lees','Tus versículos guardados con tus notas','Si te atrasas, sigues desde donde quedaste']};
   ['biblia','bplan','lectura','leer','libros','libro','versos'].forEach(function(r){ M.RUTAS[r] = 'biblia'; });
 

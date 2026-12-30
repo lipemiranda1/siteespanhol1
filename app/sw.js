@@ -1,5 +1,5 @@
 /* Rede primeiro (sempre a versão nova); sem internet, usa a cópia guardada. */
-var CACHE = 'granero-v5';
+var CACHE = 'granero-v6';
 var BIBLIA = 'biblia-v1';   // texto bíblico: não muda, então usa primeiro a cópia. Se corrigir o texto, suba a versão aqui e em biblia.js (guarda)
 var ARCHIVOS = ['./index.html','./app.css','./app.js','./almacen.js','./contenido.js','./videos.js','./modulos.js','./biblia.js','./config.js','./manifest.webmanifest','./icono-192.png'];
 self.addEventListener('install', function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ARCHIVOS); })); self.skipWaiting(); });

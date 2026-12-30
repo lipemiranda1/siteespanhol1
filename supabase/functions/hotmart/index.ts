@@ -4,6 +4,7 @@ const PRODUCTOS: Record<string, string> = {
   '5123919': 'granero', // Los 7 Pilares de la Riqueza Según Salomón
   '5123853': 'oracion', // La Oración como Puente hacia lo Divino
   '5126335': 'paz',     // La paz de Dios
+  '9508966': 'biblia',  // La Biblia en 1 Año
 };
 const LIBERA = ['PURCHASE_APPROVED', 'PURCHASE_COMPLETE'];
 const CORTA = ['PURCHASE_REFUNDED', 'PURCHASE_CHARGEBACK', 'PURCHASE_CANCELED'];
